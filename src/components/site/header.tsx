@@ -21,6 +21,7 @@ export async function SiteHeader() {
       <div className="relative mx-auto flex h-16 w-full max-w-[90rem] items-center justify-between gap-3 px-5 lg:px-8">
         <Link
           href="/"
+          aria-label={`${site.name}, home`}
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-lg"
         >
           {/* The mark is drawn for a black plate, so it keeps one — shrunk to
@@ -34,7 +35,7 @@ export async function SiteHeader() {
             className="h-10 w-auto rounded-md bg-black lg:h-9"
             priority
           />
-          <span className="hidden sm:inline">{site.name}</span>
+          <span className="hidden translate-y-[0.12em] sm:inline-block">{site.name}</span>
         </Link>
 
         <SiteNav />

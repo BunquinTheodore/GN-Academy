@@ -22,7 +22,7 @@ import "./globals.css";
  *   badges. `--font-ui`.
  *
  * Weights are deliberately few. The audience is largely on mobile data, so
- * Josefin ships only its 300 face (every display heading is Light), Poppins
+ * Josefin ships 300 (display headings) and 700 (the hero h1 only), Poppins
  * only 400/500/600, and Manrope is a variable font (one file for every
  * weight). Anything that asks for a weight we did not load would be
  * synthesised by the browser, so display text must never ask for bold: the
@@ -38,7 +38,7 @@ import "./globals.css";
 const josefin = Josefin_Sans({
   variable: "--font-josefin",
   subsets: ["latin"],
-  weight: "300",
+  weight: ["300", "700"],
   display: "swap",
 });
 
@@ -134,6 +134,7 @@ export default async function RootLayout({
         <script
           type="application/ld+json"
           nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationJsonLd),
           }}

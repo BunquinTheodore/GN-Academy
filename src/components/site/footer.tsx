@@ -19,7 +19,7 @@ export function SiteFooter() {
                 height={258}
                 className="h-11 w-auto rounded-lg bg-black"
               />
-              <span className="font-display text-xl">{site.name}</span>
+              <span className="translate-y-[0.12em] font-display text-xl">{site.name}</span>
             </Link>
             <p className="mt-4 max-w-[30ch] text-sm text-muted-foreground">
               {footer.blurb}

@@ -71,7 +71,7 @@ export const landing = {
   },
 
   /**
-   * The subjects, as message bubbles.
+   * The subjects, as keyword pills.
    *
    * Nothing here is a link. The catalogue sits behind the login, and
    * `tests/e2e/public-pages.spec.ts` asserts this page never links into it:

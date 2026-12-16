@@ -13,9 +13,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { ScrollProgress } from "@/components/motion/landing-motion";
 import { ProofOfWorkGallery } from "@/components/advocacy/ProofOfWorkGallery";
 
-/** Message-bubble shape: round all over except the corner the "tail" is on. */
+/** Keyword pill. */
 const bubble =
-  "gn-bubble w-fit rounded-[1.25rem] rounded-bl-md px-4 py-2 font-ui text-sm font-medium";
+  "gn-bubble w-fit rounded-full px-4 py-2 font-ui text-sm font-medium";
 const bubbleQuiet = "border border-border bg-card text-foreground";
 const bubbleBrand = "bg-brand text-brand-foreground";
 
@@ -52,7 +52,7 @@ export default async function HomePage() {
             purpose (see public/landing/CREDITS.md). */}
         <section className="gn-hero mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-8 lg:gap-16">
           <div className="gn-hero-copy min-w-0 sm:max-md:mx-auto sm:max-md:w-full sm:max-md:max-w-xl sm:max-md:text-center">
-            <h1 className="font-display leading-[1.08] tracking-[0.03em]">
+            <h1 className="font-display leading-[1.08]">
               <span className="gn-line text-foreground">
                 <span style={{ animationDelay: "0.55s" }}>{heroSentences.first}</span>
               </span>{" "}
@@ -118,21 +118,26 @@ export default async function HomePage() {
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-muted sm:aspect-[3/2] md:aspect-[4/5]">
               <HeroMedia className="absolute inset-0 size-full object-cover" />
             </div>
-            <div className="relative -mt-10 flex flex-col gap-2 px-3 sm:px-6 md:-mt-16 md:px-0 lg:-mt-20 lg:-ml-10">
-              <p className={cn(bubble, bubbleQuiet, "text-base shadow-lg shadow-black/10")}>
-                {landing.hero.chat.ask}
-              </p>
-              <p
-                className={cn(
-                  bubble,
-                  bubbleBrand,
-                  "ml-10 flex items-center gap-2 rounded-bl-[1.25rem] rounded-br-md text-base shadow-lg shadow-black/10",
-                )}
-              >
-                <BadgeCheck className="size-5 shrink-0" aria-hidden />
-                {landing.hero.chat.reply}
-              </p>
-            </div>
+            <Link
+              href="/verify"
+              className="group relative mx-3 -mt-10 flex items-center gap-3 rounded-full border border-border bg-card p-2 pr-4 shadow-lg shadow-black/10 transition-colors hover:border-primary/60 sm:mx-6 md:mx-3 md:-mt-16 lg:-ml-8 lg:mr-6 lg:-mt-20"
+            >
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand text-brand-foreground">
+                <BadgeCheck className="size-6" aria-hidden />
+              </span>
+              <span className="min-w-0 flex-1 font-ui leading-snug">
+                <span className="block text-xs text-muted-foreground">
+                  {landing.hero.chat.ask}
+                </span>
+                <span className="block text-sm font-semibold text-foreground sm:text-base">
+                  {landing.hero.chat.reply}
+                </span>
+              </span>
+              <ArrowRight
+                className="size-5 shrink-0 text-muted-foreground transition-[color,translate] duration-300 group-hover:translate-x-1 group-hover:text-primary motion-reduce:transition-none"
+                aria-hidden
+              />
+            </Link>
           </div>
         </section>
 
@@ -160,7 +165,7 @@ export default async function HomePage() {
                 ))}
               </ul>
               <p className="mt-4 text-xs text-muted-foreground" aria-hidden>
-                Green bubbles are free.
+                Green topics are free.
               </p>
             </Reveal>
           </div>

@@ -239,8 +239,7 @@
 
 /*
  * The display role, deliberately UNLAYERED so it beats utilities like
- * `font-semibold`. Only Josefin's 300 face is shipped (mobile data), so any
- * other weight would be a browser-synthesised faux bold. Every h1, h2 and
+ * `font-semibold`. Josefin ships only 300, plus 700 for the hero h1. Every h1, h2 and
  * `.font-display` element is therefore Josefin Light, uppercase.
  *
  * Opt out with `.heading-plain` on the element, or on a container (lesson and
@@ -677,7 +676,12 @@ h2.font-display.text-2xl {
   container-type: inline-size;
 }
 .gn-hero h1 {
-  font-size: clamp(1.625rem, 9.5cqi, 4rem);
+  font-size: clamp(1.5rem, 8.9cqi, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+p {
+  text-wrap: pretty;
 }
 .gn-hero {
   min-height: calc(100vh - 65px);
@@ -689,7 +693,7 @@ h2.font-display.text-2xl {
     padding-block: min(5rem, 4svh);
   }
   .gn-hero h1 {
-    font-size: min(clamp(1.625rem, 9.5cqi, 4rem), 9svh);
+    font-size: min(clamp(1.5rem, 8.9cqi, 4rem), 9svh);
   }
   .gn-hero-sub {
     margin-top: min(1.5rem, 2.5svh);
@@ -901,7 +905,7 @@ html[data-theme-wipe]::view-transition-new(root) {
     transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .gn-bubble {
-    transition: translate 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+    transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @media (hover: hover) {
     .gn-bubble:hover {
