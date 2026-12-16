@@ -15,7 +15,7 @@ import { ProofOfWorkGallery } from "@/components/advocacy/ProofOfWorkGallery";
 
 /** Message-bubble shape: round all over except the corner the "tail" is on. */
 const bubble =
-  "w-fit rounded-[1.25rem] rounded-bl-md px-4 py-2 font-ui text-sm font-medium";
+  "gn-bubble w-fit rounded-[1.25rem] rounded-bl-md px-4 py-2 font-ui text-sm font-medium";
 const bubbleQuiet = "border border-border bg-card text-foreground";
 const bubbleBrand = "bg-brand text-brand-foreground";
 
@@ -46,33 +46,30 @@ export default async function HomePage() {
       <ScrollProgress />
       <SiteHeader />
 
-      <main className="flex-1">
+      <main data-home className="flex-1">
         {/* Above the fold animates in CSS (rise-in) only, so the headline never
             waits for hydration. The photo carries no name or caption on
             purpose (see public/landing/CREDITS.md). */}
-        <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-24">
+        <section className="gn-hero mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-20">
           <div>
             <h1 className="font-display text-[clamp(2rem,4.3vw,3.5rem)] leading-[1.04] tracking-[0.03em]">
-              <span className="rise-in block text-foreground">
-                {heroSentences.first}
-              </span>
-              <span
-                className="rise-in block text-primary"
-                style={{ animationDelay: "0.12s" }}
-              >
-                {heroSentences.rest}
+              <span className="gn-line text-foreground">
+                <span style={{ animationDelay: "0.55s" }}>{heroSentences.first}</span>
+              </span>{" "}
+              <span className="gn-line text-primary">
+                <span style={{ animationDelay: "0.67s" }}>{heroSentences.rest}</span>
               </span>
             </h1>
 
             <p
-              className="rise-in mt-6 max-w-md text-lg text-muted-foreground"
+              className="gn-hero-sub rise-in mt-6 max-w-md text-lg text-muted-foreground"
               style={{ animationDelay: "0.24s" }}
             >
               {landing.hero.subheading}
             </p>
 
             <div
-              className="rise-in mt-8 flex flex-col gap-3 sm:flex-row"
+              className="gn-hero-actions rise-in mt-8 flex flex-col gap-3 sm:flex-row"
               style={{ animationDelay: "0.32s" }}
             >
               {user ? (
@@ -98,7 +95,7 @@ export default async function HomePage() {
             {/* The catalogue, counted: real figures, see content/landing.ts. */}
             <ul
               aria-label={landing.stats.heading}
-              className="rise-in mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6 sm:grid-cols-4"
+              className="gn-hero-stats rise-in mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6 sm:grid-cols-4"
               style={{ animationDelay: "0.4s" }}
             >
               {landing.stats.items.map((stat) => (
@@ -115,13 +112,13 @@ export default async function HomePage() {
           </div>
 
           <div
-            className="rise-in mx-auto w-full max-w-[25rem] lg:max-w-none"
+            className="gn-hero-media rise-in mx-auto w-full max-w-xl"
             style={{ animationDelay: "0.2s" }}
           >
-            <div className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-muted lg:block">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-muted sm:aspect-[3/2] lg:aspect-[4/5]">
               <HeroMedia className="absolute inset-0 size-full object-cover" />
             </div>
-            <div className="relative flex flex-col gap-2 lg:-mt-20 lg:-ml-10">
+            <div className="relative -mt-10 flex flex-col gap-2 px-3 sm:px-6 lg:-mt-20 lg:-ml-10 lg:px-0">
               <p className={cn(bubble, bubbleQuiet, "text-base shadow-lg shadow-black/10")}>
                 {landing.hero.chat.ask}
               </p>
@@ -151,7 +148,7 @@ export default async function HomePage() {
               </p>
             </Reveal>
             <Reveal delay={0.08}>
-              <ul className="flex flex-wrap gap-2.5">
+              <ul className="gn-bubbles flex flex-wrap gap-2.5">
                 {landing.tracks.items.map((item) => (
                   <li
                     key={item.title}
@@ -180,7 +177,7 @@ export default async function HomePage() {
               <p className="mt-3 max-w-md text-muted-foreground">
                 {landing.certificateReasons.body}
               </p>
-              <ul className="mt-6 flex flex-wrap gap-2.5">
+              <ul className="gn-bubbles mt-6 flex flex-wrap gap-2.5">
                 {landing.certificateReasons.items.map((item) => (
                   <li key={item} className={cn(bubble, "bg-muted text-foreground")}>
                     {item}

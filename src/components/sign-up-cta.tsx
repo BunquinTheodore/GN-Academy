@@ -37,7 +37,7 @@ export function SignUpCta({
       href={href}
       onClick={onClick}
       className={cn(
-        "button-metal sign-up-cta relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg font-semibold whitespace-nowrap",
+        "button-metal sign-up-cta relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-ui font-medium whitespace-nowrap",
         SIZE_CLASSES[size],
         className,
       )}

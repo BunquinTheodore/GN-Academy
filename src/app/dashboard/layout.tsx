@@ -195,7 +195,7 @@ export default async function DashboardLayout({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="inline-flex min-h-10 shrink-0 snap-start items-center rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground"
+                    className="inline-flex min-h-10 shrink-0 snap-start items-center rounded-full px-3 text-sm whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground"
                   >
                     {item.label}
                   </Link>

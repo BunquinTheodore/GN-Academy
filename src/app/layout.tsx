@@ -7,6 +7,8 @@ import { AnalyticsScript } from "@/components/analytics-script";
 import { ClickSoundProvider } from "@/components/click-sound-provider";
 import { SiteBackground } from "@/components/site-background";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SmoothScroll } from "@/components/smooth-scroll";
+import { NavProgress } from "@/components/nav-progress";
 import "./globals.css";
 
 /**
@@ -127,6 +129,7 @@ export default async function RootLayout({
         */}
         <div className="gn-splash" aria-hidden="true">
           <span className="gn-splash-title">GN Academy</span>
+          <span className="gn-splash-bar" />
         </div>
         <script
           type="application/ld+json"
@@ -143,6 +146,8 @@ export default async function RootLayout({
             the resolved theme. Renders null on app, auth and player routes.
           */}
           <SiteBackground />
+          <SmoothScroll />
+          <NavProgress />
           {children}
         </ThemeProvider>
         <AnalyticsScript nonce={nonce} />

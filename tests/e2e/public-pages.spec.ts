@@ -44,7 +44,7 @@ test("protected dashboard redirects logged-out visitors to login", async ({
 }) => {
   await page.goto("/dashboard");
   await expect(page).toHaveURL(/\/login\?next=%2Fdashboard/);
-  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();
 });
 
 test("admin area is hidden from logged-out visitors", async ({ page }) => {
@@ -54,8 +54,8 @@ test("admin area is hidden from logged-out visitors", async ({ page }) => {
 
 test("login page links to signup and forgot password", async ({ page }) => {
   await page.goto("/login");
-  await expect(page.getByRole("link", { name: "Create an account" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Forgot password?" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sign up" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Forgot your password?" })).toBeVisible();
 });
 
 test("legal pages exist and are marked as drafts", async ({ page }) => {

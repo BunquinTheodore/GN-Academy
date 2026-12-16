@@ -160,41 +160,41 @@
 }
 
 .dark {
-  --ink: oklch(0.24 0.037 258);
-  --background: oklch(0.21 0.032 258);
-  --foreground: oklch(0.96 0.005 247);
-  --card: oklch(0.26 0.035 258);
-  --card-foreground: oklch(0.96 0.005 247);
-  --popover: oklch(0.26 0.035 258);
-  --popover-foreground: oklch(0.96 0.005 247);
+  --ink: oklch(0.19 0.006 260);
+  --background: oklch(0.145 0.004 260);
+  --foreground: oklch(0.96 0.003 247);
+  --card: oklch(0.19 0.006 260);
+  --card-foreground: oklch(0.96 0.003 247);
+  --popover: oklch(0.19 0.006 260);
+  --popover-foreground: oklch(0.96 0.003 247);
   --primary: oklch(0.86 0.19 122);
   --primary-foreground: oklch(0.18 0.012 250);
   --brand: oklch(0.897 0.192 122);
   --brand-foreground: oklch(0.18 0.012 250);
   --brand-cyan: oklch(0.748 0.135 220);
-  --secondary: oklch(0.31 0.035 258);
+  --secondary: oklch(0.25 0.008 260);
   --secondary-foreground: oklch(0.96 0.005 247);
-  --muted: oklch(0.31 0.035 258);
+  --muted: oklch(0.25 0.008 260);
   --muted-foreground: oklch(0.72 0.02 252);
-  --accent: oklch(0.31 0.035 258);
+  --accent: oklch(0.25 0.008 260);
   --accent-foreground: oklch(0.96 0.005 247);
   --destructive: oklch(0.66 0.2 25);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
   --ring: oklch(0.86 0.19 122);
   --verified: oklch(0.72 0.12 80);
-  --verified-foreground: oklch(0.21 0.032 258);
+  --verified-foreground: oklch(0.145 0.004 260);
   --verified-text: oklch(0.78 0.11 80);
   --chart-1: oklch(0.86 0.19 122);
   --chart-2: oklch(0.72 0.12 80);
   --chart-3: oklch(0.748 0.135 220);
   --chart-4: oklch(0.85 0.01 250);
   --chart-5: oklch(0.52 0.145 122);
-  --sidebar: oklch(0.26 0.035 258);
+  --sidebar: oklch(0.19 0.006 260);
   --sidebar-foreground: oklch(0.96 0.005 247);
   --sidebar-primary: oklch(0.86 0.19 122);
   --sidebar-primary-foreground: oklch(0.18 0.012 250);
-  --sidebar-accent: oklch(0.31 0.035 258);
+  --sidebar-accent: oklch(0.25 0.008 260);
   --sidebar-accent-foreground: oklch(0.96 0.005 247);
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: oklch(0.86 0.19 122);
@@ -683,85 +683,83 @@ h2.heading-plain,
 }
 
 /*
- * Liquid-metal buttons. Two background layers: the face (padding-box) and a
- * polished rim (border-box). The face is a lime-tinted or silver gradient at
- * 220% width; hover slides it, which is the "surface movement". No idle
- * animation. Unlayered, so it beats Tailwind's bg-* and border-color utilities.
+ * Liquid-metal buttons, kept quiet: a flat face (padding-box) inside a 1px
+ * brushed-metal edge (border-box). No colour fringes, no scaling. On hover the
+ * highlight travels part-way round the edge. Unlayered, so it beats Tailwind's
+ * bg-* and border utilities.
  */
+@property --gn-ring {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
 .button-metal {
-  --metal-1: oklch(0.985 0.004 250);
-  --metal-2: oklch(0.905 0.008 250);
-  --metal-3: oklch(0.96 0.005 250);
-  --rim-1: oklch(1 0 0);
-  --rim-2: oklch(0.68 0.015 250);
+  --face-1: oklch(1 0 0);
+  --face-2: oklch(0.955 0.003 260);
+  --m-hi: oklch(0.9 0.004 260);
+  --m-lo: oklch(0.66 0.008 270);
   color: var(--foreground);
   border: 1px solid transparent;
   background:
-    linear-gradient(105deg, var(--metal-2) 0%, var(--metal-1) 28%, var(--metal-3) 48%, var(--metal-2) 68%, var(--metal-1) 100%)
-      0% 0 / 220% 100% padding-box,
-    linear-gradient(175deg, var(--rim-1), var(--rim-2) 55%, var(--rim-1)) border-box;
-  background-clip: padding-box, border-box;
-  box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 55%),
-    inset 0 -1px 1px oklch(0 0 0 / 10%),
-    0 2px 6px -2px oklch(0 0 0 / 28%);
+    linear-gradient(var(--face-1), var(--face-2)) padding-box,
+    conic-gradient(
+      from var(--gn-ring),
+      var(--m-lo), var(--m-hi) 12%, var(--m-lo) 32%,
+      var(--m-lo) 50%, var(--m-hi) 62%, var(--m-lo) 82%, var(--m-lo)
+    ) border-box;
+  box-shadow: 0 1px 2px oklch(0 0 0 / 8%);
   transition:
-    background-position 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    --gn-ring 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.25s ease,
-    transform 0.15s ease,
+    filter 0.2s ease,
     opacity 0.2s ease;
 }
 .dark .button-metal {
-  --metal-1: oklch(0.43 0.022 255);
-  --metal-2: oklch(0.29 0.025 258);
-  --metal-3: oklch(0.37 0.022 255);
-  --rim-1: oklch(0.82 0.01 250);
-  --rim-2: oklch(0.38 0.02 255);
+  --face-1: oklch(0.215 0.004 270);
+  --face-2: oklch(0.165 0.003 270);
+  --m-hi: oklch(0.62 0.006 260);
+  --m-lo: oklch(0.32 0.006 270);
   box-shadow:
-    inset 0 1px 0 oklch(1 0 0 / 16%),
-    inset 0 -1px 1px oklch(0 0 0 / 30%),
-    0 2px 6px -2px oklch(0 0 0 / 55%);
+    inset 0 1px 0 oklch(1 0 0 / 5%),
+    0 1px 2px oklch(0 0 0 / 40%);
 }
+/* Primary: the brand fill, with the same edge in lime. Both themes. */
 .button-metal[data-variant="default"],
 .dark .button-metal[data-variant="default"],
 .button-metal.sign-up-cta,
 .dark .button-metal.sign-up-cta {
-  --metal-1: oklch(0.965 0.105 119);
-  --metal-2: oklch(0.855 0.185 122);
-  --metal-3: oklch(0.915 0.165 121);
-  --rim-1: oklch(0.985 0.045 115);
-  --rim-2: oklch(0.6 0.13 124);
+  --face-1: oklch(0.905 0.175 121);
+  --face-2: oklch(0.865 0.182 122);
+  --m-hi: oklch(0.965 0.09 117);
+  --m-lo: oklch(0.7 0.15 124);
   color: var(--brand-foreground);
 }
-/* The secondary button is silver in both themes. */
-.dark .button-metal[data-variant="secondary"] {
-  --metal-1: oklch(0.975 0.004 250);
-  --metal-2: oklch(0.86 0.01 250);
-  --metal-3: oklch(0.93 0.006 250);
-  --rim-1: oklch(1 0 0);
-  --rim-2: oklch(0.6 0.015 250);
-  color: oklch(0.2 0.015 255);
-}
 .button-metal:hover {
-  background-position: 100% 0, 0 0;
+  --gn-ring: 70deg;
+  filter: brightness(1.04);
+}
+.dark .button-metal:hover {
+  filter: brightness(1.12);
+}
+.dark .button-metal[data-variant="default"]:hover,
+.dark .button-metal.sign-up-cta:hover {
+  filter: brightness(1.05);
 }
 .button-metal:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
 .button-metal:active {
-  box-shadow: inset 0 2px 4px oklch(0 0 0 / 22%);
+  filter: brightness(0.96);
+  box-shadow: inset 0 1px 3px oklch(0 0 0 / 18%);
 }
 .button-metal[aria-busy="true"] {
   cursor: progress;
   opacity: 0.85;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .button-metal:active {
-    transform: scale(0.985);
-  }
   .button-metal[aria-busy="true"] {
-    animation: gn-metal-flow 1.6s ease-in-out infinite alternate;
+    animation: gn-metal-spin 1.4s linear infinite;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -769,140 +767,256 @@ h2.heading-plain,
     transition: none;
   }
 }
-@keyframes gn-metal-flow {
+@keyframes gn-metal-spin {
   to {
-    background-position: 100% 0, 0 0;
+    --gn-ring: 360deg;
   }
 }
 
 /*
- * The intro splash: a black frame with the wordmark, gone inside two seconds.
- *
- * Lives in the root layout, once, outside `{children}`. It has to be visible
- * the instant HTML paints, before any script runs, so it is a plain element
- * animated with `animation-delay` rather than a timer, per the same reasoning
- * as `.gn-rise-in` above: a JS-driven fade can leave the screen stuck black if
- * a chunk loads slowly. `pointer-events: none` from the first frame means it
- * never blocks a click on the real page underneath, and `aria-hidden="true"`
- * in the markup means it was never in the accessibility tree to begin with,
- * so nothing needs to be removed from it later. The last keyframe also sets
- * `visibility: hidden`, so a keyboard user tabbing through the page right
- * after load cannot land focus on anything under a fully-transparent layer.
- *
- * The Next.js App Router keeps a shared layout mounted across client-side
- * navigation between routes; only `{children}` swaps. Placed here, this
- * element is not part of `{children}`, so a `next/link` navigation cannot
- * remount it. It only ever plays on a real document load: first visit, a
- * fresh tab, or an actual refresh. No sessionStorage flag needed to gate it.
+ * Landing cover, same rule as GN Labs: it fills the window below the 65px
+ * header, and on desktop its type, spacing and photo scale with the window
+ * height so the whole hero fits without scrolling.
+ */
+.gn-hero {
+  min-height: calc(100vh - 65px);
+  min-height: calc(100svh - 65px);
+  align-content: center;
+}
+@media (min-width: 1024px) {
+  .gn-hero {
+    padding-block: min(5rem, 4svh);
+  }
+  .gn-hero h1 {
+    font-size: min(clamp(2rem, 4.3vw, 3.5rem), 8.5svh);
+  }
+  .gn-hero-sub {
+    margin-top: min(1.5rem, 2.5svh);
+  }
+  .gn-hero-actions {
+    margin-top: min(2rem, 3svh);
+  }
+  .gn-hero-stats {
+    margin-top: min(3rem, 4svh);
+    padding-top: min(1.5rem, 2.5svh);
+  }
+  .gn-hero-media {
+    max-width: min(100%, calc((100svh - 65px - 8svh) * 0.8));
+  }
+}
+
+/*
+ * The intro splash: wordmark and a progress line, gone in 0.8s. Pure CSS, in the
+ * root layout outside {children}, so it plays on a real document load only and
+ * cannot get stuck if a script fails. pointer-events: none from the first frame.
  */
 .gn-splash {
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: oklch(0 0 0);
+  gap: 1rem;
+  background: oklch(0.1 0.003 260);
   pointer-events: none;
 }
-
 .gn-splash-title {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(1.5rem, 2.9vw + 0.9rem, 2.9rem);
-  letter-spacing: 0.04em;
+  font-size: clamp(1.5rem, 2.9vw + 0.9rem, 2.6rem);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: oklch(0.98 0 0);
-  text-shadow: 0 0 60px color-mix(in oklch, var(--brand) 35%, transparent);
 }
-
+.gn-splash-bar {
+  width: 9rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+  transform-origin: left;
+}
 @media (prefers-reduced-motion: no-preference) {
   .gn-splash {
-    animation: gn-splash-out 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    animation-delay: 1s;
+    animation: gn-splash-out 0.3s cubic-bezier(0.76, 0, 0.24, 1) 0.5s forwards;
   }
   .gn-splash-title {
-    animation: gn-splash-title-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: gn-rise-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .gn-splash-bar {
+    animation: gn-splash-bar 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .gn-splash {
-    animation: gn-splash-out 0.2s linear forwards;
-    animation-delay: 0.15s;
+    animation: gn-splash-out 0.15s linear 0.1s forwards;
   }
 }
-
-@keyframes gn-splash-out {
-  0% {
-    opacity: 1;
-    transform: none;
+@keyframes gn-splash-bar {
+  from {
+    transform: scaleX(0);
   }
+}
+@keyframes gn-splash-out {
   99% {
     visibility: visible;
   }
   100% {
-    opacity: 0;
-    transform: scale(1.03);
+    transform: translateY(-100%);
     visibility: hidden;
   }
 }
 
-@keyframes gn-splash-title-in {
-  0% {
-    opacity: 0;
-    transform: translateY(8px) scale(0.97);
+/* Navigation feedback: a line that starts moving the moment a link is clicked. */
+.gn-nav-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9998;
+  height: 3px;
+  background: var(--brand);
+  box-shadow: 0 0 0 0.5px oklch(0 0 0 / 15%);
+  transform-origin: left;
+  pointer-events: none;
+  animation: gn-nav-progress 8s cubic-bezier(0.05, 0.7, 0.1, 1) both;
+}
+@keyframes gn-nav-progress {
+  from {
+    transform: scaleX(0.08);
   }
-  100% {
-    opacity: 1;
-    transform: none;
+  to {
+    transform: scaleX(0.95);
+  }
+}
+
+/* Theme change: the new theme opens as a circle from the toggle (see theme-toggle.tsx). */
+html[data-theme-wipe]::view-transition-old(root),
+html[data-theme-wipe]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-wipe]::view-transition-new(root) {
+  animation: gn-theme-wipe 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes gn-theme-wipe {
+  from {
+    clip-path: circle(0 at var(--gn-wipe-x) var(--gn-wipe-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--gn-wipe-x) var(--gn-wipe-y));
   }
 }
 
 /*
- * Sitewide background (src/components/site-background.tsx).
- *
- * .gn-site-bg is the static fallback and the first paint: a soft brand glow
- * over the page background, built only from existing tokens. The animated
- * canvas, when it loads, sits inside it; .gn-site-bg-scrim sits over the
- * canvas so body text keeps WCAG AA contrast against the brightest pixels.
- * The wrapper is overflow-hidden and fixed, so nothing here can bleed out.
+ * Sitewide motion and micro-interactions. All of it is CSS, scoped to people
+ * who have not asked for reduced motion, and only ever starts from a readable
+ * state or a scroll position, so nothing can be stranded invisible.
  */
-.gn-site-bg {
-  background:
-    radial-gradient(
-      ellipse 70% 50% at 50% 0%,
-      color-mix(in oklab, var(--brand) 16%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 50% 40% at 85% 100%,
-      color-mix(in oklab, var(--brand-cyan) 10%, transparent),
-      transparent 70%
-    ),
-    var(--background);
-}
-
-.gn-site-bg-scrim {
-  background: color-mix(in oklab, var(--background) 72%, transparent);
-}
-
-.dark .gn-site-bg-scrim {
-  background: color-mix(in oklab, var(--background) 82%, transparent);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .gn-site-bg .shader-frame {
-    animation: gn-site-bg-in 0.8s ease-out both;
+  main {
+    animation: gn-page-in 0.4s ease-out;
+  }
+  main :where(input, textarea, [data-slot="select-trigger"]) {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.25s ease,
+      background-color 0.2s ease;
+  }
+  :where(main, footer) a:not(.button-metal) {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    footer nav a:hover {
+      translate: 3px 0;
+    }
+    [data-slot="card"]:has(a):hover {
+      translate: 0 -3px;
+    }
+  }
+  [data-slot="card"] {
+    transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gn-bubble {
+    transition: translate 0.3s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  @media (hover: hover) {
+    .gn-bubble:hover {
+      translate: 0 -3px;
+    }
+  }
+  .gn-line {
+    display: block;
+    overflow: hidden;
+  }
+  .gn-line > span {
+    display: block;
+    animation: gn-line-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    main:not([data-home]) :where(section:not(:first-child), [data-slot="card"], form) {
+      animation: gn-scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 140px;
+    }
+    .gn-bubbles > * {
+      animation: gn-scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 90px;
+    }
   }
 }
-
-@keyframes gn-site-bg-in {
+.gn-line {
+  display: block;
+}
+@keyframes gn-page-in {
+  from {
+    opacity: 0.35;
+  }
+}
+@keyframes gn-line-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes gn-scroll-in {
   from {
     opacity: 0;
   }
-  to {
-    opacity: 1;
-  }
 }
 
+/*
+ * Sitewide background: thin wave lines drifting slowly (INSPO.md: theoraux).
+ * Each path is periodic over 720px of a 2880px svg, so a -25% loop is seamless.
+ * Transform only, so it stays on the compositor.
+ */
+.gn-site-bg {
+  background: var(--background);
+}
+.gn-waves {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2880px;
+  height: 100%;
+  fill: none;
+  stroke: var(--foreground);
+  opacity: 0.07;
+  mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+}
+.gn-waves path:nth-child(3n + 2) {
+  stroke: var(--primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-site-background="animated"] .gn-waves {
+    animation: gn-waves 48s linear infinite;
+  }
+}
+@keyframes gn-waves {
+  to {
+    transform: translate3d(-720px, 0, 0);
+  }
+}
