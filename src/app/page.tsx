@@ -51,7 +51,7 @@ export default async function HomePage() {
             waits for hydration. The photo carries no name or caption on
             purpose (see public/landing/CREDITS.md). */}
         <section className="gn-hero mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-8 lg:gap-16">
-          <div className="gn-hero-copy min-w-0">
+          <div className="gn-hero-copy min-w-0 sm:max-md:mx-auto sm:max-md:w-full sm:max-md:max-w-xl sm:max-md:text-center">
             <h1 className="font-display leading-[1.08] tracking-[0.03em]">
               <span className="gn-line text-foreground">
                 <span style={{ animationDelay: "0.55s" }}>{heroSentences.first}</span>
@@ -62,14 +62,14 @@ export default async function HomePage() {
             </h1>
 
             <p
-              className="gn-hero-sub rise-in mt-6 max-w-md text-base text-muted-foreground lg:text-lg"
+              className="gn-hero-sub rise-in mt-6 max-w-md text-base text-muted-foreground sm:max-md:mx-auto lg:text-lg"
               style={{ animationDelay: "0.24s" }}
             >
               {landing.hero.subheading}
             </p>
 
             <div
-              className="gn-hero-actions rise-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+              className="gn-hero-actions rise-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:max-md:justify-center"
               style={{ animationDelay: "0.32s" }}
             >
               {user ? (
@@ -95,7 +95,7 @@ export default async function HomePage() {
             {/* The catalogue, counted: real figures, see content/landing.ts. */}
             <ul
               aria-label={landing.stats.heading}
-              className="gn-hero-stats rise-in mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4"
+              className="gn-hero-stats rise-in mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6 sm:grid-cols-4 sm:max-md:max-w-none md:grid-cols-2 xl:grid-cols-4"
               style={{ animationDelay: "0.4s" }}
             >
               {landing.stats.items.map((stat) => (

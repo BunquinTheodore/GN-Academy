@@ -53,7 +53,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     return (
       <div
         aria-hidden
-        className={cn("h-9 w-[5.5rem] sm:w-[4.5rem] rounded-full border border-border", className)}
+        className={cn("h-12 w-[5.625rem] rounded-full min-[1120px]:h-[34px] min-[1120px]:w-[62px] border border-border", className)}
       />
     );
   }
@@ -63,18 +63,10 @@ export function ThemeToggle({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Colour theme"
       className={cn(
-        "relative inline-flex items-center gap-1 rounded-full border border-border p-0.5 sm:gap-0.5",
+        "inline-flex items-center gap-0.5 rounded-full border border-border p-[3px]",
         className,
       )}
     >
-      {/* The thumb slides between the two options. */}
-      <span
-        aria-hidden
-        className={cn(
-          "absolute top-0.5 left-0.5 size-10 rounded-full bg-primary transition-transform duration-200 ease-out motion-reduce:transition-none sm:size-8",
-          theme === "dark" && "translate-x-11 sm:translate-x-[2.125rem]",
-        )}
-      />
       {OPTIONS.map((option, index) => {
         const Icon = option.icon;
         const active = theme === option.value;
@@ -113,13 +105,13 @@ export function ThemeToggle({ className }: { className?: string }) {
               buttonRefs.current[nextIndex]?.focus();
             }}
             className={cn(
-              "relative flex size-10 items-center justify-center rounded-full transition-colors duration-200 sm:size-8",
+              "flex size-10 items-center justify-center rounded-full transition-colors duration-200 min-[1120px]:size-[26px]",
               active
-                ? "text-primary-foreground"
-                : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                ? "bg-foreground/10 text-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
-            <Icon className="size-4" aria-hidden />
+            <Icon className="size-3.5" strokeWidth={1.6} aria-hidden />
           </button>
         );
       })}

@@ -6,11 +6,11 @@ export function SignupHero() {
   return (
     <div className="hidden flex-col justify-center gap-6 border-r border-border bg-muted/40 p-8 md:flex">
       <Image
-        src="/brand/gn-academy-logo.png"
+        src="/brand/gn-academy-logo-mark.png"
         alt=""
-        width={512}
-        height={512}
-        className="size-14 rounded-xl bg-black object-contain"
+        width={345}
+        height={258}
+        className="h-14 w-auto self-start rounded-xl bg-black"
       />
       <h2 className="font-display text-3xl text-balance">
         Learn. Prove. <span className="text-primary">Get hired.</span>

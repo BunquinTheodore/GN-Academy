@@ -13,11 +13,11 @@ export function SiteFooter() {
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-3">
               <Image
-                src="/brand/gn-academy-logo.png"
+                src="/brand/gn-academy-logo-mark.png"
                 alt=""
-                width={512}
-                height={512}
-                className="size-10 rounded-lg bg-black object-contain"
+                width={345}
+                height={258}
+                className="h-11 w-auto rounded-lg bg-black"
               />
               <span className="font-display text-xl">{site.name}</span>
             </Link>

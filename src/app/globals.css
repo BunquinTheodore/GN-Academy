@@ -856,7 +856,7 @@ html[data-theme-wipe]::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 html[data-theme-wipe]::view-transition-new(root) {
-  animation: gn-theme-wipe 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+  animation: gn-theme-wipe 0.9s cubic-bezier(0.65, 0, 0.35, 1);
 }
 @keyframes gn-theme-wipe {
   from {

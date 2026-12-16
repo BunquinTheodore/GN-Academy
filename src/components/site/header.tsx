@@ -27,11 +27,11 @@ export async function SiteHeader() {
               the wordmark's height it reads as a badge rather than a logo
               pasted onto paper. */}
           <Image
-            src="/brand/gn-academy-logo.png"
+            src="/brand/gn-academy-logo-mark.png"
             alt=""
-            width={512}
-            height={512}
-            className="size-8 rounded-md bg-black object-contain"
+            width={345}
+            height={258}
+            className="h-10 w-auto rounded-md bg-black lg:h-9"
             priority
           />
           <span className="hidden sm:inline">{site.name}</span>
