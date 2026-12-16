@@ -1,22 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import {
-  ArrowRight,
-  BadgeCheck,
-  Blocks,
-  BookOpen,
-  Briefcase,
-  Check,
-  FileText,
-  Headset,
-  Megaphone,
-  MessageSquare,
-  Palette,
-  ShieldCheck,
-  ShoppingBag,
-  Table2,
-  Wallet,
-} from "lucide-react";
+import { ArrowRight, BadgeCheck } from "lucide-react";
 import { landing } from "@/content/landing";
 import { cn } from "@/lib/utils";
 import { SignUpCta } from "@/components/sign-up-cta";
@@ -26,115 +9,15 @@ import { getSessionUser } from "@/lib/auth/session";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
-import {
-  CountUpOnView,
-  GlowCard,
-  HeroScrollFade,
-  Marquee,
-  PageAmbience,
-  ScrollProgress,
-  Sheen,
-  TypeHeading,
-} from "@/components/motion/landing-motion";
+import { Reveal } from "@/components/motion/reveal";
+import { ScrollProgress } from "@/components/motion/landing-motion";
 import { ProofOfWorkGallery } from "@/components/advocacy/ProofOfWorkGallery";
 
-/**
- * Subject to icon. Kept here rather than in `src/content/landing.ts` because a
- * component is not content: the copy file stays editable by somebody who does
- * not know what a lucide import is, and it carries the key instead.
- */
-const TRACK_ICONS = {
-  foundations: BookOpen,
-  safety: ShieldCheck,
-  finance: Wallet,
-  freelancing: Briefcase,
-  careers: FileText,
-  blockchain: Blocks,
-  assistance: Headset,
-  communication: MessageSquare,
-  marketing: Megaphone,
-  design: Palette,
-  commerce: ShoppingBag,
-  admin: Table2,
-} as const;
-
-/** The twelve tracks, chunked into the rows "What we teach" scrolls as. */
-const TRACK_ROWS = Array.from(
-  { length: Math.ceil(landing.tracks.items.length / 3) },
-  (_, row) => landing.tracks.items.slice(row * 3, row * 3 + 3),
-);
-
-/**
- * One endlessly scrolling row of the "What we teach" marquee.
- *
- * The track holds three back-to-back copies of the row's three cards and
- * animates via `.gn-track-marquee` (globals.css), which is a pure CSS
- * `translate3d` loop — no rAF, no scroll listener, nothing that depends on a
- * JS bundle to keep moving. `reverse` flips the direction with
- * `animation-direction: reverse` rather than a second keyframe, so the loop
- * stays exactly as seamless run backwards as it is forwards.
- *
- * Only the first copy is exposed to assistive tech (`aria-hidden` on the
- * other two): the cards are read as one set of tracks, not three.
- *
- * Hover/focus-within pause the animation (`.group:hover .gn-track-marquee`,
- * globals.css) so a reader can actually look at or tab through a card
- * instead of it sliding away — and since these cards hold no links or
- * controls (see the comment above), a mouse hover is the only way anyone
- * would want to pause one, but focus-within is included in case that ever
- * changes.
- */
-function TrackMarqueeRow({
-  items,
-  reverse,
-}: {
-  items: (typeof landing.tracks.items)[number][];
-  reverse: boolean;
-}) {
-  return (
-    <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
-      <div
-        className={cn(
-          "gn-track-marquee flex w-max gap-4",
-          reverse && "gn-track-marquee-reverse",
-        )}
-      >
-        {[0, 1, 2].map((copy) => (
-          <div
-            key={copy}
-            aria-hidden={copy !== 0}
-            className="flex shrink-0 gap-4"
-          >
-            {items.map((item) => {
-              const Icon = TRACK_ICONS[item.icon];
-              return (
-                <div key={item.title} className="w-64 shrink-0 sm:w-80 lg:w-96">
-                  <GlowCard className="glass-panel-bright-fill gn-shine h-full rounded-xl border border-border p-5 transition-colors hover:border-primary/40">
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                        <Icon className="size-5" aria-hidden />
-                      </span>
-                      {item.free && (
-                        <span className="rounded-full bg-brand px-2.5 py-1 text-micro font-semibold tracking-wide text-brand-foreground uppercase">
-                          Free
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="mt-4 font-semibold tracking-wide uppercase">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-[1.6] text-muted-foreground">
-                      {item.body}
-                    </p>
-                  </GlowCard>
-                </div>
-              );
-            })}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+/** Message-bubble shape: round all over except the corner the "tail" is on. */
+const bubble =
+  "w-fit rounded-[1.25rem] rounded-bl-md px-4 py-2 font-ui text-sm font-medium";
+const bubbleQuiet = "border border-border bg-card text-foreground";
+const bubbleBrand = "bg-brand text-brand-foreground";
 
 /**
  * The public landing page.
@@ -160,346 +43,178 @@ export default async function HomePage() {
 
   return (
     <div className="relative flex min-h-svh flex-col">
-      {/* Behind everything, fixed to the viewport, following the cursor. The
-          section backgrounds below are translucent so it actually shows: an
-          opaque bg-card would simply cover it up. */}
-      <PageAmbience />
       <ScrollProgress />
       <SiteHeader />
 
       <main className="flex-1">
-        {/* ── Hero ─────────────────────────────────────────────────────── */}
-        {/*
-          Type directly on the page, no panel. The headline is the loudest
-          thing on the page and takes its contrast from the theme: foreground
-          for the setup, the primary colour for the claim (lime in dark mode, a
-          deep olive in light mode, which is what keeps it readable on a white
-          page). The event photo sits on the right in a tilted, outlined frame.
-
-          Under the copy sit the primary action, the free test, and a quieter
-          link to how certification works.
-
-          Everything above the fold animates in CSS (rise-in), never in JS:
-          motion writes its initial opacity 0 into the server HTML, which would
-          leave the headline invisible until hydration, and invisible for good
-          if the bundle never lands. h1 is uppercase Josefin Light through the
-          global rule in globals.css.
-
-          The photo carries no name or caption on purpose (see
-          public/landing/CREDITS.md): a stock portrait labelled as a graduate
-          would be a fabricated testimonial on the page arguing that claims
-          should be checkable.
-        */}
-        <section className="mx-auto w-full max-w-6xl px-4 pt-10 pb-6 sm:pt-14 lg:pt-16 min-[1360px]:max-w-7xl">
-          <HeroScrollFade>
-            <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_0.6fr] lg:gap-14 min-[1360px]:grid-cols-[1.25fr_0.75fr]">
-              <div>
-                <h1 className="font-display text-[clamp(2.1rem,4.9vw,3.6rem)] leading-[1.05] tracking-[0.03em] text-balance">
-                  <span
-                    className="rise-in block text-foreground/60"
-                    style={{ animationDelay: "0.05s" }}
-                  >
-                    {heroSentences.first}
-                  </span>
-                  <span
-                    className="rise-in block text-primary"
-                    style={{ animationDelay: "0.2s" }}
-                  >
-                    {heroSentences.rest}
-                  </span>
-                </h1>
-
-                <p
-                  className="rise-in mt-10 max-w-lg text-base leading-[1.65] text-foreground/80 sm:text-lg"
-                  style={{ animationDelay: "0.4s" }}
-                >
-                  {landing.hero.subheading}
-                </p>
-
-                <div
-                  className="rise-in mt-8 flex flex-col gap-3 sm:flex-row"
-                  style={{ animationDelay: "0.5s" }}
-                >
-                  {user ? (
-                    <SignUpCta href="/dashboard">
-                      Go to my dashboard
-                      <ArrowRight className="size-4" aria-hidden />
-                    </SignUpCta>
-                  ) : (
-                    <>
-                      <SignUpCta href={landing.hero.primary.href}>
-                        {landing.hero.primary.label}
-                        <ArrowRight className="size-4" aria-hidden />
-                      </SignUpCta>
-                      <Button
-                        asChild
-                        size="lg"
-                        variant="outline"
-                        className="h-12 bg-background/40 backdrop-blur-sm"
-                      >
-                        <Link href={landing.hero.secondary.href}>
-                          {landing.hero.secondary.label}
-                        </Link>
-                      </Button>
-                    </>
-                  )}
-                </div>
-
-                {/* Facts, not badges. Every one is checkable on this site. */}
-                <ul
-                  className="rise-in mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-foreground/65"
-                  style={{ animationDelay: "0.6s" }}
-                >
-                  {landing.hero.pills.map((pill) => (
-                    <li key={pill} className="flex items-center gap-2">
-                      <Check className="size-3.5 text-primary" aria-hidden />
-                      {pill}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* The event photo, tilted in an outlined frame with a solid
-                  offset shadow. Hidden under lg (see hero-media.tsx for why
-                  that matters for the image fetch). */}
-              <div
-                className="rise-in relative mx-auto hidden w-full max-w-[19rem] lg:block min-[1360px]:max-w-[22rem]"
-                style={{ animationDelay: "0.3s" }}
+        {/* Above the fold animates in CSS (rise-in) only, so the headline never
+            waits for hydration. The photo carries no name or caption on
+            purpose (see public/landing/CREDITS.md). */}
+        <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-24">
+          <div>
+            <h1 className="font-display text-[clamp(2rem,4.3vw,3.5rem)] leading-[1.04] tracking-[0.03em]">
+              <span className="rise-in block text-foreground">
+                {heroSentences.first}
+              </span>
+              <span
+                className="rise-in block text-primary"
+                style={{ animationDelay: "0.12s" }}
               >
-                <div className="rotate-[2.5deg] rounded-[1.75rem] border-[5px] border-foreground bg-background p-1.5 shadow-[10px_12px_0_0_color-mix(in_oklab,var(--brand)_80%,transparent)]">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[1.25rem]">
-                    <HeroMedia className="absolute inset-0 size-full object-cover" />
-                  </div>
-                </div>
-              </div>
+                {heroSentences.rest}
+              </span>
+            </h1>
+
+            <p
+              className="rise-in mt-6 max-w-md text-lg text-muted-foreground"
+              style={{ animationDelay: "0.24s" }}
+            >
+              {landing.hero.subheading}
+            </p>
+
+            <div
+              className="rise-in mt-8 flex flex-col gap-3 sm:flex-row"
+              style={{ animationDelay: "0.32s" }}
+            >
+              {user ? (
+                <SignUpCta href="/dashboard">
+                  Go to my dashboard
+                  <ArrowRight className="size-4" aria-hidden />
+                </SignUpCta>
+              ) : (
+                <>
+                  <SignUpCta href={landing.hero.primary.href}>
+                    {landing.hero.primary.label}
+                    <ArrowRight className="size-4" aria-hidden />
+                  </SignUpCta>
+                  <Button asChild size="lg" variant="outline" className="h-12 px-6">
+                    <Link href={landing.hero.secondary.href}>
+                      {landing.hero.secondary.label}
+                    </Link>
+                  </Button>
+                </>
+              )}
             </div>
-          </HeroScrollFade>
+
+            {/* The catalogue, counted: real figures, see content/landing.ts. */}
+            <ul
+              aria-label={landing.stats.heading}
+              className="rise-in mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6 sm:grid-cols-4"
+              style={{ animationDelay: "0.4s" }}
+            >
+              {landing.stats.items.map((stat) => (
+                <li key={stat.label}>
+                  <span className="block font-ui text-xl font-semibold tabular-nums">
+                    {stat.value}
+                  </span>
+                  <span className="block text-xs text-muted-foreground">
+                    {stat.label}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div
+            className="rise-in mx-auto w-full max-w-[25rem] lg:max-w-none"
+            style={{ animationDelay: "0.2s" }}
+          >
+            <div className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-muted lg:block">
+              <HeroMedia className="absolute inset-0 size-full object-cover" />
+            </div>
+            <div className="relative flex flex-col gap-2 lg:-mt-20 lg:-ml-10">
+              <p className={cn(bubble, bubbleQuiet, "text-base shadow-lg shadow-black/10")}>
+                {landing.hero.chat.ask}
+              </p>
+              <p
+                className={cn(
+                  bubble,
+                  bubbleBrand,
+                  "ml-10 flex items-center gap-2 rounded-bl-[1.25rem] rounded-br-md text-base shadow-lg shadow-black/10",
+                )}
+              >
+                <BadgeCheck className="size-5 shrink-0" aria-hidden />
+                {landing.hero.chat.reply}
+              </p>
+            </div>
+          </div>
         </section>
 
-        {/* ── The catalogue, counted ───────────────────────────────────── */}
-        {/*
-          The slot a template fills with student counts and partner logos.
-          There is no honest number of learners to print before the first
-          cohort, and an invented one on this page would refute the page.
-          These are read from the live catalogue instead.
-        */}
-        <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-14">
-          <Stagger className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-            {landing.stats.items.map((stat) => (
-              <StaggerItem key={stat.label}>
-                {/* The sweep is the certificate metaphor: light crossing
-                    foil. It belongs on the numbers, which are the one place on
-                    this page making a claim about the catalogue. */}
-                <p className="font-display text-4xl font-semibold tabular-nums sm:text-5xl">
-                  <Sheen>
-                    <CountUpOnView to={Number(stat.value)} />
-                  </Sheen>
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
-          {/* The subjects, running past. Pure CSS so it pauses on hover and
-              costs the scrolling thread nothing. Every item is a real course
-              in the catalogue. */}
-          <Reveal delay={0.2}>
-            <Marquee
-              className="mt-12 border-y border-border py-5"
-              items={landing.tracks.items.map((t) => t.title)}
-            />
-          </Reveal>
+        {/* Subjects. Not links: the catalogue is behind the login. */}
+        <section className="border-y border-border bg-card/60">
+          <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+            <Reveal>
+              <h2 className="font-display text-2xl sm:text-3xl">
+                {landing.tracks.heading}
+              </h2>
+              <p className="mt-3 max-w-sm text-muted-foreground">
+                {landing.tracks.body}
+              </p>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <ul className="flex flex-wrap gap-2.5">
+                {landing.tracks.items.map((item) => (
+                  <li
+                    key={item.title}
+                    className={cn(bubble, item.free ? bubbleBrand : bubbleQuiet)}
+                  >
+                    {item.title}
+                    {item.free && <span className="sr-only"> (free)</span>}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-xs text-muted-foreground" aria-hidden>
+                Green bubbles are free.
+              </p>
+            </Reveal>
+          </div>
         </section>
 
-        {/* ── Proof of work ────────────────────────────────────────────── */}
-        {/* Advocacy addition, grouped with the catalogue stats above it and
-            the AI Readiness Test / certification copy that follows it,
-            without reordering or replacing anything else on the page. */}
         <ProofOfWorkGallery />
 
-        <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-14">
-          <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
-            <Reveal className="rounded-2xl border border-border bg-card/75 p-6 backdrop-blur-sm sm:p-8">
-              <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-                {landing.certificateReasons.eyebrow}
-              </p>
-              <h2 className="font-display mt-3 max-w-2xl text-2xl font-semibold text-balance sm:text-3xl">
+        <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-16">
+          <Reveal className="grid overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-[1.3fr_1fr]">
+            <div className="p-6 sm:p-10">
+              <h2 className="font-display text-2xl sm:text-3xl">
                 {landing.certificateReasons.heading}
               </h2>
-              <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+              <p className="mt-3 max-w-md text-muted-foreground">
                 {landing.certificateReasons.body}
               </p>
-
-              <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                {landing.certificateReasons.items.map((item, index) => (
-                  <div
-                    key={item.title}
-                    className="glass-panel-bright gn-shine overflow-hidden rounded-xl p-4"
-                    style={{ "--gn-shine-delay": `${index * 0.6}s` } as CSSProperties}
-                  >
-                    <BadgeCheck className="size-5 text-primary" aria-hidden />
-                    <h3 className="mt-3 font-semibold leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {item.body}
-                    </p>
-                  </div>
+              <ul className="mt-6 flex flex-wrap gap-2.5">
+                {landing.certificateReasons.items.map((item) => (
+                  <li key={item} className={cn(bubble, "bg-muted text-foreground")}>
+                    {item}
+                  </li>
                 ))}
-              </div>
-            </Reveal>
-
-            <Reveal
-              delay={0.12}
-              className="flex flex-col justify-between rounded-2xl bg-brand p-6 text-brand-foreground sm:p-8"
-            >
-              <div>
-                <p className="text-xs font-semibold tracking-[0.16em] uppercase opacity-70">
-                  {landing.certificateReasons.test.eyebrow}
-                </p>
-                <h2 className="font-display mt-3 text-2xl font-semibold text-balance">
-                  {landing.certificateReasons.test.heading}
-                </h2>
-                <p className="mt-4 text-sm leading-relaxed opacity-80">
-                  {landing.certificateReasons.test.body}
-                </p>
-              </div>
-              {/*
-                This card is `bg-brand` (the neon lime). The default Button
-                variant's `.button-glass` rule (globals.css) paints its own
-                background/border with higher CSS specificity than any
-                Tailwind `bg-*`/`border-*` utility class, so a plain `bg-ink
-                text-white` here never actually painted ink, it silently
-                rendered the same bright lime as the card behind it, with
-                white text on top: ~1.4:1 text contrast, and a button that
-                was visually indistinguishable from its own card (lime pill
-                on a lime card reads as one flat block, not a control).
-                Text-only fixes (e.g. `text-brand-foreground`) solve the AA
-                number but not this: near-black text on the *same* lime as
-                the card still visually fuses button and card together. The
-                fix has to invert the fill, not just re-tint the text, and
-                it has to win the specificity fight: inline `style` always
-                beats an unlayered stylesheet rule, `!important` or not, so
-                it is used here instead of a class.
-              */}
-              <Button
-                asChild
-                size="lg"
-                className="mt-8 h-12 border-2 text-brand hover:brightness-125"
-                style={{
-                  backgroundColor: "var(--ink)",
-                  borderColor: "var(--ink)",
-                }}
-              >
+              </ul>
+            </div>
+            <div className="flex flex-col items-start justify-center bg-brand p-6 text-brand-foreground sm:p-10">
+              <h2 className="font-display text-2xl">
+                {landing.certificateReasons.test.heading}
+              </h2>
+              <p className="mt-3 text-sm">
+                {landing.certificateReasons.test.body}
+              </p>
+              <Button asChild size="lg" variant="secondary" className="mt-6 h-12 px-6">
                 <Link href={landing.certificateReasons.test.cta.href}>
                   {landing.certificateReasons.test.cta.label}
                   <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </Button>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ── What we teach ───────────────────────────────────────────── */}
-        {/*
-          A grid of subjects, and not one of them is a link. The catalogue is
-          behind the login and public-pages.spec.ts asserts this page never
-          links into it: a card that answers with a redirect wastes the click.
-          The grid says what exists and the account is the door.
-        */}
-        <section className="mx-auto w-full max-w-6xl px-4 py-14">
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <TypeHeading
-                text={landing.tracks.heading}
-                className="font-display text-2xl font-semibold sm:text-3xl"
-              />
-            <p className="mt-4 text-muted-foreground">{landing.tracks.body}</p>
-          </Reveal>
-
-          {/*
-            Four rows of three, each an independent, endlessly scrolling
-            marquee (row 1 and 3 right-to-left, row 2 and 4 left-to-right:
-            `TrackMarqueeRow`, defined below), so twelve tracks read as more
-            than a static block without asking anyone to click through them.
-            `prefers-reduced-motion: reduce` gets the original static grid
-            instead, via Tailwind's built-in `motion-reduce:` variant: pure
-            CSS, evaluated before hydration, so nobody who asked not to see
-            continuous motion is shown a frozen or half-built marquee.
-          */}
-          <Reveal className="mt-10">
-            <div className="hidden gap-4 sm:grid-cols-2 lg:grid-cols-3 motion-reduce:grid">
-              {landing.tracks.items.map((item, i) => {
-                const Icon = TRACK_ICONS[item.icon];
-                const column = i % 3;
-                const entrance =
-                  column === 0
-                    ? "slide-in-left"
-                    : column === 2
-                      ? "slide-in-right"
-                      : "rise-in";
-                return (
-                  <div
-                    key={item.title}
-                    className={cn("slide-far h-full", entrance)}
-                    style={{
-                      animationDelay: `${(Math.floor(i / 3) * 0.12).toFixed(2)}s`,
-                    }}
-                  >
-                    <GlowCard className="glass-panel-bright-fill gn-shine h-full rounded-xl border border-border p-5 transition-colors hover:border-primary/40">
-                      <div className="flex items-start justify-between gap-3">
-                        <span className="inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                          <Icon className="size-5" aria-hidden />
-                        </span>
-                        {item.free && (
-                          <span className="rounded-full bg-brand px-2.5 py-1 text-micro font-semibold tracking-wide text-brand-foreground uppercase">
-                            Free
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="mt-4 font-semibold tracking-wide uppercase">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-[1.6] text-muted-foreground">
-                        {item.body}
-                      </p>
-                    </GlowCard>
-                  </div>
-                );
-              })}
-            </div>
-
-            <div className="motion-reduce:hidden space-y-4">
-              {TRACK_ROWS.map((rowItems, rowIndex) => (
-                <TrackMarqueeRow
-                  key={rowIndex}
-                  items={rowItems}
-                  reverse={rowIndex % 2 === 1}
-                />
-              ))}
             </div>
           </Reveal>
         </section>
 
-        {/* ── Hiring & verification ────────────────────────────────────── */}
-        {/*
-          "If you are hiring" and the free-account pitch used to be two
-          separate sections stacked back to back with only a border between
-          them, which read as one idea broken in half for no reason. They are
-          one section now: two columns sharing a single card, split by a
-          vertical rule on desktop (`sm:border-l`, the same `border-border`
-          token every other divider on this page uses) and stacked with both
-          halves centered on mobile, rather than the employer copy staying
-          left-aligned under a narrower viewport where there is no second
-          column to justify it.
-        */}
-        <section className="overflow-x-clip border-y border-border bg-card/60 backdrop-blur-[2px]">
+        <section className="border-t border-border">
           <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:py-16">
-            <Reveal className="flex flex-col items-center text-center sm:items-start sm:text-left">
-              <ShieldCheck className="size-6 text-primary" aria-hidden />
-              <h2 className="font-display mt-4 text-2xl font-semibold sm:text-3xl">
+            <Reveal className="flex flex-col items-start">
+              <h2 className="font-display text-2xl sm:text-3xl">
                 {landing.employers.heading}
               </h2>
-              <p className="mt-4 max-w-md text-muted-foreground">
+              <p className="mt-3 max-w-md text-muted-foreground">
                 {landing.employers.body}
               </p>
-              <Button asChild variant="outline" className="mt-6 h-11">
+              <Button asChild variant="outline" className="mt-6 h-12 px-6">
                 <Link href={landing.employers.cta.href}>
                   {landing.employers.cta.label}
                 </Link>
@@ -508,27 +223,27 @@ export default async function HomePage() {
 
             <Reveal
               delay={0.1}
-              className="flex flex-col items-center border-t border-border pt-10 text-center sm:border-t-0 sm:border-l sm:pt-0 sm:pl-10"
+              className="flex flex-col items-start border-t border-border pt-10 sm:border-t-0 sm:pt-0"
             >
-              <h2 className="font-display text-2xl font-semibold text-balance sm:text-3xl">
+              <h2 className="font-display text-2xl sm:text-3xl">
                 {landing.finalCta.heading}
               </h2>
-              <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+              <p className="mt-3 max-w-md text-muted-foreground">
                 {landing.finalCta.body}
               </p>
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <div className="mt-6 flex flex-wrap gap-3">
                 {user ? (
-                  <Button asChild size="lg" className="h-12">
+                  <Button asChild size="lg" className="h-12 px-6">
                     <Link href="/dashboard">Go to my dashboard</Link>
                   </Button>
                 ) : (
                   <>
-                    <Button asChild size="lg" className="h-12">
+                    <Button asChild size="lg" className="h-12 px-6">
                       <Link href={landing.finalCta.primary.href}>
                         {landing.finalCta.primary.label}
                       </Link>
                     </Button>
-                    <Button asChild size="lg" variant="outline" className="h-12">
+                    <Button asChild size="lg" variant="outline" className="h-12 px-6">
                       <Link href={landing.finalCta.secondary.href}>
                         {landing.finalCta.secondary.label}
                       </Link>

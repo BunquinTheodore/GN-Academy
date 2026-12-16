@@ -123,10 +123,7 @@ export function ProofOfWorkGallery() {
       className="mx-auto w-full max-w-6xl px-4 py-14 sm:py-16"
     >
       <Reveal className="max-w-2xl">
-        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-          {advocacy.intro.eyebrow}
-        </p>
-        <h2 className="font-display mt-3 text-2xl font-semibold text-balance sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold text-balance sm:text-3xl">
           {advocacy.intro.heading}
         </h2>
         <p className="mt-4 leading-relaxed text-muted-foreground">

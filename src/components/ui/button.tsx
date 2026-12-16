@@ -10,11 +10,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "button-glass gn-shine text-primary-foreground",
+          "button-metal text-primary-foreground",
         outline:
-          "button-glass gn-shine text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
+          "button-metal text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:
-          "button-glass gn-shine text-secondary-foreground aria-expanded:text-secondary-foreground",
+          "button-metal text-secondary-foreground aria-expanded:text-secondary-foreground",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:

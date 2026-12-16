@@ -2,21 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const OPTIONS = [
   { value: "light", label: "Light", icon: Sun },
   { value: "dark", label: "Dark", icon: Moon },
-  { value: "system", label: "System", icon: Monitor },
 ] as const;
 
 /**
- * A three-way theme switch: light, dark, or follow the device.
- *
- * "System" is a real option rather than a hidden default, because a phone that
- * switches to dark at sunset should take the site with it, and someone who has
- * set that up should be able to see that the site is honouring it.
+ * A two-way theme switch: light or dark. Dark is the default (see
+ * theme-provider.tsx).
  *
  * Nothing renders until after mount. The server has no idea which theme the
  * visitor prefers, so drawing the highlighted state before hydration would
@@ -33,7 +29,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     return (
       <div
         aria-hidden
-        className={cn("h-9 w-[6.75rem] rounded-full border border-border", className)}
+        className={cn("h-9 w-[5.5rem] sm:w-[4.5rem] rounded-full border border-border", className)}
       />
     );
   }

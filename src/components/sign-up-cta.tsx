@@ -4,13 +4,9 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 /**
- * The primary sign-up / enroll call to action: bright brand glass with a
- * continuous shine sweep. All visual treatment lives in `.sign-up-cta` in
- * `globals.css` (it reuses the house `.gn-shine` sweep), so this stays a thin,
- * server-safe link with no client JavaScript.
- *
- * `overflow-hidden` is required: the shine pseudo-element is oversized on
- * purpose and would otherwise bleed out as a streak across neighbouring content.
+ * The primary sign-up / enroll call to action. Same liquid-metal treatment as
+ * the default Button (`.button-metal` in globals.css), as a thin, server-safe
+ * link with no client JavaScript.
  */
 export type SignUpCtaSize = "md" | "lg";
 
@@ -41,7 +37,7 @@ export function SignUpCta({
       href={href}
       onClick={onClick}
       className={cn(
-        "sign-up-cta gn-shine relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg font-semibold whitespace-nowrap",
+        "button-metal sign-up-cta relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg font-semibold whitespace-nowrap",
         SIZE_CLASSES[size],
         className,
       )}
