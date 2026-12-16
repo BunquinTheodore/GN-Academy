@@ -8,7 +8,7 @@ const linkClass =
 export function SiteFooter() {
   return (
     <footer className="border-t border-border bg-card">
-      <div className="mx-auto w-full max-w-6xl px-4 pt-12 pb-6">
+      <div className="mx-auto w-full max-w-6xl px-4 pt-12 pb-6 sm:px-6">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Link href="/" className="inline-flex items-center gap-3">

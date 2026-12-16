@@ -71,7 +71,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       <span
         aria-hidden
         className={cn(
-          "absolute top-0.5 left-0.5 size-10 rounded-full bg-primary transition-transform duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)] motion-reduce:transition-none sm:size-8",
+          "absolute top-0.5 left-0.5 size-10 rounded-full bg-primary transition-transform duration-200 ease-out motion-reduce:transition-none sm:size-8",
           theme === "dark" && "translate-x-11 sm:translate-x-[2.125rem]",
         )}
       />
@@ -113,7 +113,7 @@ export function ThemeToggle({ className }: { className?: string }) {
               buttonRefs.current[nextIndex]?.focus();
             }}
             className={cn(
-              "relative flex size-10 items-center justify-center rounded-full transition-colors duration-300 sm:size-8 [&_svg]:transition-transform [&_svg]:duration-500 aria-checked:[&_svg]:rotate-[360deg]",
+              "relative flex size-10 items-center justify-center rounded-full transition-colors duration-200 sm:size-8",
               active
                 ? "text-primary-foreground"
                 : "text-muted-foreground hover:bg-accent hover:text-foreground",

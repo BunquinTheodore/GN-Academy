@@ -40,7 +40,10 @@ export async function SiteHeader() {
         <SiteNav />
 
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-          <ThemeToggle />
+          {/* Below 1120px the toggle lives in the hamburger menu. */}
+          <div className="hidden min-[1120px]:block">
+            <ThemeToggle />
+          </div>
           {user ? (
             <Button asChild size="sm" className="h-10">
               <Link href="/dashboard">My dashboard</Link>

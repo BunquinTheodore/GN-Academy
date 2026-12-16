@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 /**
- * A progress line shown from the moment an internal link is clicked until the
- * new route renders. Server-rendered routes (and first compiles in dev) can
+ * A page skeleton and progress line, shown from the moment an internal link is
+ * clicked until the new route renders. Server-rendered routes (and first compiles in dev) can
  * take a second, and without this the click looks like it did nothing.
  */
 export function NavProgress() {
@@ -36,5 +36,18 @@ export function NavProgress() {
 
   useEffect(() => setFrom(null), [pathname]);
 
-  return from !== null ? <div className="gn-nav-progress" aria-hidden /> : null;
+  if (from === null) return null;
+  return (
+    <div aria-hidden>
+      <div className="gn-nav-progress" />
+      <div className="gn-nav-skeleton">
+        <div>
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -39,7 +39,7 @@ export default async function CertificationsPage() {
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:py-16">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6 sm:py-16">
         <div className="max-w-2xl">
           <h1 className="font-display text-3xl font-semibold sm:text-4xl">
             Certifications

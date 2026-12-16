@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav } from "@/content/site";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 /**
@@ -73,6 +74,7 @@ export function MobileNav() {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={open}
                 onClick={() => setOpen(false)}
                 aria-current={active ? "page" : undefined}
                 style={{ transitionDelay: open ? `${80 + index * 60}ms` : "0ms" }}
@@ -96,6 +98,12 @@ export function MobileNav() {
             );
           })}
         </nav>
+        <div className="mx-5 flex items-center justify-between border-t border-border py-3 pl-4">
+          <span className="font-ui text-sm font-medium tracking-[0.05em] uppercase">
+            Theme
+          </span>
+          <ThemeToggle />
+        </div>
         </div>
       </div>
     </div>

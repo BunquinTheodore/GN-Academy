@@ -119,7 +119,7 @@ export function Certificate3DViewer({
         aria-label="Interactive 3D certificate. Use the arrow keys to turn it and Escape to reset."
         onKeyDown={onKeyDown}
         className={cn(
-          "gn-shine relative aspect-[1684/1190] w-full overflow-hidden rounded-xl",
+          " relative aspect-[1684/1190] w-full overflow-hidden rounded-xl",
           "border border-[color-mix(in_oklab,white_45%,transparent)]",
           "bg-[color-mix(in_oklab,var(--card)_55%,transparent)]",
           "shadow-[inset_0_1px_0_0_color-mix(in_oklab,white_60%,transparent),0_18px_40px_-20px_color-mix(in_oklab,var(--brand)_40%,transparent)]",

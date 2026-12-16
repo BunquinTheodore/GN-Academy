@@ -23,11 +23,11 @@ export function PageShell({
         90 characters a line at the new body size, and the eye loses its place
         on the return sweep well before that.
       */}
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-16 sm:px-6">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6 sm:py-16">
         <h1 className="font-display text-3xl font-semibold text-balance">
           {title}
         </h1>
-        <div className="mt-8 flex max-w-[68ch] flex-col gap-5 text-base leading-[1.7] text-foreground">
+        <div className="mt-8 flex max-w-[68ch] flex-col gap-4 text-base leading-[1.7] text-foreground [&>h2]:mt-6">
           {children}
         </div>
       </main>

@@ -123,7 +123,7 @@ export async function AnchorProofPanel({ credential }: { credential: Credential 
   return (
     <section
       aria-labelledby="anchor-proof-heading"
-      className="glass-panel-bright gn-shine overflow-hidden mt-6 flex flex-col gap-3 rounded-lg p-5"
+      className="glass-panel-bright overflow-hidden mt-6 flex flex-col gap-3 rounded-lg p-5"
     >
       <h2 id="anchor-proof-heading" className="text-sm font-semibold">
         {PANEL_COPY.heading}

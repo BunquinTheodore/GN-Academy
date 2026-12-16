@@ -50,9 +50,9 @@ export default async function HomePage() {
         {/* Above the fold animates in CSS (rise-in) only, so the headline never
             waits for hydration. The photo carries no name or caption on
             purpose (see public/landing/CREDITS.md). */}
-        <section className="gn-hero mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-14 sm:py-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:py-20">
-          <div>
-            <h1 className="font-display text-[clamp(2rem,4.3vw,3.5rem)] leading-[1.04] tracking-[0.03em]">
+        <section className="gn-hero mx-auto grid w-full max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-8 lg:gap-16">
+          <div className="gn-hero-copy min-w-0">
+            <h1 className="font-display leading-[1.08] tracking-[0.03em]">
               <span className="gn-line text-foreground">
                 <span style={{ animationDelay: "0.55s" }}>{heroSentences.first}</span>
               </span>{" "}
@@ -62,14 +62,14 @@ export default async function HomePage() {
             </h1>
 
             <p
-              className="gn-hero-sub rise-in mt-6 max-w-md text-lg text-muted-foreground"
+              className="gn-hero-sub rise-in mt-6 max-w-md text-base text-muted-foreground lg:text-lg"
               style={{ animationDelay: "0.24s" }}
             >
               {landing.hero.subheading}
             </p>
 
             <div
-              className="gn-hero-actions rise-in mt-8 flex flex-col gap-3 sm:flex-row"
+              className="gn-hero-actions rise-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
               style={{ animationDelay: "0.32s" }}
             >
               {user ? (
@@ -95,7 +95,7 @@ export default async function HomePage() {
             {/* The catalogue, counted: real figures, see content/landing.ts. */}
             <ul
               aria-label={landing.stats.heading}
-              className="gn-hero-stats rise-in mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6 sm:grid-cols-4"
+              className="gn-hero-stats rise-in mt-12 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-6 sm:grid-cols-4 md:grid-cols-2 xl:grid-cols-4"
               style={{ animationDelay: "0.4s" }}
             >
               {landing.stats.items.map((stat) => (
@@ -115,10 +115,10 @@ export default async function HomePage() {
             className="gn-hero-media rise-in mx-auto w-full max-w-xl"
             style={{ animationDelay: "0.2s" }}
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-muted sm:aspect-[3/2] lg:aspect-[4/5]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-muted sm:aspect-[3/2] md:aspect-[4/5]">
               <HeroMedia className="absolute inset-0 size-full object-cover" />
             </div>
-            <div className="relative -mt-10 flex flex-col gap-2 px-3 sm:px-6 lg:-mt-20 lg:-ml-10 lg:px-0">
+            <div className="relative -mt-10 flex flex-col gap-2 px-3 sm:px-6 md:-mt-16 md:px-0 lg:-mt-20 lg:-ml-10">
               <p className={cn(bubble, bubbleQuiet, "text-base shadow-lg shadow-black/10")}>
                 {landing.hero.chat.ask}
               </p>
@@ -138,7 +138,7 @@ export default async function HomePage() {
 
         {/* Subjects. Not links: the catalogue is behind the login. */}
         <section className="border-y border-border bg-card/60">
-          <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+          <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 py-12 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
             <Reveal>
               <h2 className="font-display text-2xl sm:text-3xl">
                 {landing.tracks.heading}
@@ -168,7 +168,7 @@ export default async function HomePage() {
 
         <ProofOfWorkGallery />
 
-        <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-16">
+        <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 py-12 sm:py-16">
           <Reveal className="grid overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-[1.3fr_1fr]">
             <div className="p-6 sm:p-10">
               <h2 className="font-display text-2xl sm:text-3xl">
@@ -203,7 +203,7 @@ export default async function HomePage() {
         </section>
 
         <section className="border-t border-border">
-          <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 sm:py-16">
+          <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 sm:px-6 py-12 sm:grid-cols-2 sm:py-16">
             <Reveal className="flex flex-col items-start">
               <h2 className="font-display text-2xl sm:text-3xl">
                 {landing.employers.heading}

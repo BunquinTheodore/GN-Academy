@@ -38,6 +38,7 @@ export function SiteNav() {
           <Link
             key={link.href}
             href={link.href}
+            prefetch
             aria-current={active ? "page" : undefined}
             className={cn(
               "group relative shrink-0 rounded-full px-3 py-2 font-ui text-sm font-medium tracking-[0.1em] whitespace-nowrap uppercase transition-colors xl:px-4",

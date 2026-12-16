@@ -128,8 +128,8 @@ export default async function VerifyPage({
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:items-start lg:gap-8">
-          <div className="glass-panel gn-shine overflow-hidden rounded-2xl p-6 sm:p-8">
+        <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
+          <div className="glass-panel overflow-hidden rounded-2xl p-6 sm:p-8">
             <h2 className="font-display text-lg font-semibold sm:text-xl">
               Verify a credential
             </h2>
@@ -166,14 +166,13 @@ export default async function VerifyPage({
             </p>
           </div>
 
-          <div className="glass-panel gn-shine overflow-hidden rounded-2xl p-6 sm:p-8">
+          <div className="glass-panel overflow-hidden rounded-2xl p-6 sm:p-8">
             <h2 className="font-display text-lg font-semibold sm:text-xl">
               Hire verified talent
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Everyone listed here passed a scored assessment and holds a
-              credential with a public verification page, like the one on the
-              left. There is no unverified tier to filter out. That is the
+              credential with a public verification page. There is no unverified tier to filter out. That is the
               whole point.
             </p>
 
@@ -236,7 +235,7 @@ export default async function VerifyPage({
                 <p className="text-sm text-muted-foreground">
                   {skill || certification
                     ? "Nobody matches those filters yet."
-                    : "The directory opens with our first certified cohort. Until then, ask any candidate for their credential code and check it on the left."}
+                    : "The directory opens with our first certified cohort. Until then, ask any candidate for their credential code and verify it here."}
                 </p>
               </div>
             ) : (
