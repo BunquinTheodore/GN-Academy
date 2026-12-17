@@ -2,32 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { nav } from "@/content/site";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 /**
- * Mirrors the desktop nav's rule in site-nav.tsx: exact match, except a
- * link like /verify should stay active for its sub-pages (e.g.
- * /verify/[code]) too.
+ * Below 640px there is no room in the bar for the theme toggle and Log in,
+ * so this hamburger holds them. The bar itself carries no page links any
+ * more; the home page links to those pages. Sign up (or My dashboard) stays
+ * in the bar next to this, so it isn't repeated here.
  */
-function isNavLinkActive(pathname: string, href: string) {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
-/**
- * The public nav is a horizontal bar that only fits from 1120px up (see
- * header.tsx). Below that — the whole phone range and the 768px tablet
- * target — this renders instead: a hamburger button that opens a slide-down
- * sheet with the same links, so Questions/Verification/Speaker booking are
- * never only reachable by scrolling to the footer. The CTA button already
- * sits next to this in the header, so it isn't repeated here.
- */
-export function MobileNav() {
+export function MobileNav({ signedIn }: { signedIn: boolean }) {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
   const root = useRef<HTMLDivElement>(null);
 
   // Escape or a tap outside closes the sheet, the same as every GN site menu.
@@ -46,7 +32,7 @@ export function MobileNav() {
   }, [open]);
 
   return (
-    <div ref={root} className="min-[1120px]:hidden">
+    <div ref={root} className="sm:hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -82,45 +68,41 @@ export function MobileNav() {
         )}
       >
         {/* Capped to the screen under the header so short phones can scroll the sheet. */}
-        <div className={cn("min-h-0 overflow-hidden", open && "max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain")}>
-        <nav aria-label="Main" className="flex flex-col px-5 py-3">
-          {nav.links.map((link, index) => {
-            const active = isNavLinkActive(pathname, link.href);
-
-            return (
+        <div
+          className={cn(
+            "min-h-0 overflow-hidden",
+            open &&
+              "max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain",
+          )}
+        >
+          {!signedIn && (
+            <nav aria-label="Account" className="flex flex-col px-5 pt-3">
               <Link
-                key={link.href}
-                href={link.href}
-                prefetch={open}
+                href={nav.login.href}
                 onClick={() => setOpen(false)}
-                aria-current={active ? "page" : undefined}
-                style={{ transitionDelay: open ? `${80 + index * 60}ms` : "0ms" }}
+                style={{ transitionDelay: open ? "80ms" : "0ms" }}
                 className={cn(
-                  "relative rounded-full px-3 py-3 pl-4 font-ui text-sm font-medium tracking-[0.05em] uppercase transition duration-300 motion-reduce:transition-none",
-                  open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0",
-                  active
-                    ? "bg-primary/10 text-primary"
-                    : "text-foreground hover:bg-accent hover:text-primary",
+                  "rounded-full px-3 py-3 pl-4 font-ui text-sm font-medium tracking-[0.05em] uppercase transition duration-300 hover:bg-accent hover:text-primary motion-reduce:transition-none",
+                  open
+                    ? "translate-x-0 opacity-100"
+                    : "-translate-x-3 opacity-0",
                 )}
               >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-y-2 left-0 w-0.5 rounded-full bg-primary transition-transform duration-300 ease-out motion-reduce:transition-none",
-                    active ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0",
-                  )}
-                />
-                {link.label}
+                {nav.login.label}
               </Link>
-            );
-          })}
-        </nav>
-        <div className="mx-5 flex items-center justify-between border-t border-border py-3 pl-4">
-          <span className="font-ui text-sm font-medium tracking-[0.05em] uppercase">
-            Theme
-          </span>
-          <ThemeToggle />
-        </div>
+            </nav>
+          )}
+          <div
+            className={cn(
+              "mx-5 flex items-center justify-between py-3 pl-4",
+              !signedIn && "border-t border-border",
+            )}
+          >
+            <span className="font-ui text-sm font-medium tracking-[0.05em] uppercase">
+              Theme
+            </span>
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </div>

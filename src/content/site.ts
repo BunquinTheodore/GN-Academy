@@ -16,14 +16,12 @@ export const site = {
 } as const;
 
 export const nav = {
-  links: [
-    { label: "Questions", href: "/faq" },
-    { label: "Credentials Verification", href: "/verify" },
-    { label: "Speaker booking", href: "/speaker-booking" },
-  ],
+  // The bar carries no page links any more; the home page links to these
+  // pages instead (see "Explore" in content/landing.ts).
   // The course catalogue is behind the login, so the public ask is the
   // account itself. Signing up is still free and still takes a minute.
-  cta: { label: "Create free account", href: "/signup" },
+  login: { label: "Log in", href: "/login" },
+  cta: { label: "Sign up", href: "/signup" },
 } as const;
 
 export const home = {

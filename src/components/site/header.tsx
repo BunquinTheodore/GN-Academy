@@ -5,7 +5,6 @@ import { getSessionUser } from "@/lib/auth/session";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileNav } from "@/components/site/mobile-nav";
-import { SiteNav } from "@/components/site/site-nav";
 
 /**
  * The public header knows whether you are signed in, because the catalogue
@@ -35,14 +34,17 @@ export async function SiteHeader() {
             className="h-10 w-auto rounded-md bg-black lg:h-9"
             priority
           />
-          <span className="hidden translate-y-[0.12em] sm:inline-block">{site.name}</span>
+          <span className="hidden translate-y-[0.12em] sm:inline-block">
+            {site.name}
+          </span>
         </Link>
 
-        <SiteNav />
-
+        {/* Page links (Questions, Verification, Speaker booking) left the bar on
+            purpose: the home page links to each of them, and the bar keeps
+            one job, getting a visitor into an account. */}
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
-          {/* Below 1120px the toggle lives in the hamburger menu. */}
-          <div className="hidden min-[1120px]:block">
+          {/* Below 640px the toggle (and Log in) live in the hamburger menu. */}
+          <div className="hidden sm:block">
             <ThemeToggle />
           </div>
           {user ? (
@@ -50,11 +52,21 @@ export async function SiteHeader() {
               <Link href="/dashboard">My dashboard</Link>
             </Button>
           ) : (
-            <Button asChild size="sm" className="h-10">
-              <Link href={nav.cta.href}>Enroll now</Link>
-            </Button>
+            <>
+              <Button
+                asChild
+                size="sm"
+                variant="ghost"
+                className="hidden h-10 sm:inline-flex"
+              >
+                <Link href={nav.login.href}>{nav.login.label}</Link>
+              </Button>
+              <Button asChild size="sm" className="h-10">
+                <Link href={nav.cta.href}>{nav.cta.label}</Link>
+              </Button>
+            </>
           )}
-          <MobileNav />
+          <MobileNav signedIn={Boolean(user)} />
         </div>
       </div>
     </header>
