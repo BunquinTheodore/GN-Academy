@@ -8,7 +8,12 @@ const serverSchema = z.object({
   FIREBASE_ADMIN_CLIENT_EMAIL: z.string().email(),
   FIREBASE_ADMIN_PRIVATE_KEY: z.string().min(1),
   SUPABASE_SERVICE_ROLE_KEY: z.string().min(1),
-  RESEND_API_KEY: z.string().min(1),
+  // Required in production. Preview deployments have no mail key on purpose,
+  // so they fall back to a placeholder, which makes sendEmail skip sending.
+  RESEND_API_KEY: z.preprocess(
+    (v) => (!v && process.env.VERCEL_ENV === "preview" ? "PLACEHOLDER_PREVIEW" : v),
+    z.string().min(1),
+  ),
   IP_HASH_SALT: z.string().min(1),
   // Optional so the site boots without it. A blank value (`ANCHOR_CRON_SECRET=`
   // in .env gives "") or one shorter than 32 characters is treated as unset
