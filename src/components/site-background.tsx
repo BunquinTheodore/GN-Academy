@@ -33,7 +33,9 @@ function wave(y: number, amplitude: number) {
 }
 
 const LINES = Array.from({ length: 12 }, (_, i) =>
-  wave(120 + i * 64, 70 + 55 * Math.sin(i * 0.9)),
+  // Rounded: Math.sin can differ in the last digit between server and
+  // browser, which made the path a hydration mismatch.
+  wave(120 + i * 64, Math.round((70 + 55 * Math.sin(i * 0.9)) * 100) / 100),
 );
 
 /**
