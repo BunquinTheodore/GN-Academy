@@ -5,6 +5,7 @@ import { Check, ExternalLink, Eye, EyeOff } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getSessionUser } from "@/lib/auth/session";
 import { getProfileById } from "@/lib/db/profiles";
+import { profileCompleteness } from "@/lib/dashboard/completeness";
 import { countActiveCredentials, listPortfolioForUser } from "@/lib/db/talent";
 import { AVATAR_BUCKET } from "@/lib/storage";
 import { AdminForm } from "@/components/admin/admin-form";
@@ -39,40 +40,16 @@ export default async function ProfilePage() {
 
   // What makes a profile worth opening, checked against what is saved.
   const checklist = [
-    {
-      label: "Your name",
-      done: Boolean(profile?.full_name),
-      href: "#full_name",
-    },
-    {
-      label: "A username",
-      done: Boolean(profile?.username),
-      href: "#username",
-    },
-    {
-      label: "A headline",
-      done: Boolean(profile?.headline),
-      href: "#headline",
-    },
-    { label: "An About section", done: Boolean(profile?.bio), href: "#bio" },
-    {
-      label: "Three or more skills",
-      done: (profile?.skills.length ?? 0) >= 3,
-      href: "#skills",
-    },
-    {
-      label: "A photo",
-      done: Boolean(profile?.avatar_url),
-      href: "#profile-photo",
-    },
-    {
-      label: "A portfolio piece",
-      done: portfolio.length > 0,
-      href: "#portfolio",
-    },
+    { label: "Your name", done: Boolean(profile?.full_name?.trim()), href: "#full_name" },
+    { label: "A username", done: Boolean(profile?.username?.trim()), href: "#username" },
+    { label: "A headline", done: Boolean(profile?.headline?.trim()), href: "#headline" },
+    { label: "An About section", done: Boolean(profile?.bio?.trim()), href: "#bio" },
+    { label: "Your skills", done: (profile?.skills?.length ?? 0) > 0, href: "#skills" },
+    { label: "A photo", done: Boolean(profile?.avatar_url?.trim()), href: "#profile-photo" },
   ];
   const doneCount = checklist.filter((item) => item.done).length;
-  const percent = Math.round((doneCount / checklist.length) * 100);
+  // Same measure as the sidebar's Profile pill, so the two never disagree.
+  const percent = profileCompleteness(profile);
   const name = profile?.full_name || "Your name";
   const initials =
     name
