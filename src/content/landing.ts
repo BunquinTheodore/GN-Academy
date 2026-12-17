@@ -12,13 +12,45 @@
 
 export const landing = {
   hero: {
+    /** Small line above the headline: the offer in one breath. */
+    badge: "Free account · 7 free courses · Self-paced",
     heading: "Learn the skill. Show the proof.",
     subheading:
       "Short, practical courses that end in a certificate any employer can verify in seconds.",
-    primary: { label: "Take the free AI skills test", href: "/ai-test" },
-    secondary: { label: "How it works", href: "/faq" },
+    // Enrolling starts with a free account; after sign-up the learner lands
+    // on the course list. The landing page itself never links into the
+    // gated catalogue (tests/e2e/public-pages.spec.ts).
+    primary: { label: "Enroll now", href: "/signup?next=%2Fcertifications" },
+    secondary: { label: "See the courses", href: "#courses" },
+    note: "Free to join. You only pay for a professional certificate.",
     /** The message exchange over the hero photo: the product in two lines. */
-    chat: { ask: "Can you actually use AI at work?", reply: "Yes. Verify it yourself." },
+    chat: {
+      ask: "Can you actually use AI at work?",
+      reply: "Yes. Verify it yourself.",
+    },
+  },
+
+  /** Who the courses are written for, in the visitor's own words. */
+  audience: {
+    heading: "Who it's for",
+    items: [
+      {
+        title: "Students",
+        body: "Graduate with skills you can show, not just list.",
+      },
+      {
+        title: "Virtual assistants",
+        body: "Take on better clients by proving you use AI well.",
+      },
+      {
+        title: "Freelancers",
+        body: "Win proposals with a credential the client can check.",
+      },
+      {
+        title: "Jobseekers",
+        body: 'Stand out in a stack of CVs that all say "AI-savvy".',
+      },
+    ],
   },
 
   certificateReasons: {
@@ -55,6 +87,10 @@ export const landing = {
   ladder: {
     heading: "How it works",
     steps: [
+      {
+        title: "Sign up free",
+        body: "One minute, no card. Your dashboard opens with the free AI Foundations course ready to start.",
+      },
       {
         title: "Learn",
         body: "Short, practical, text-only lessons written for real work. No videos to sit through, and readable on a phone during a commute.",
@@ -136,6 +172,35 @@ export const landing = {
     ],
   },
 
+  /** The pages that used to sit in the header, linked from the home page. */
+  explore: {
+    heading: "Explore GN Academy",
+    items: [
+      {
+        label: "Verify a credential",
+        body: "Check any GN Academy code in seconds.",
+        href: "/verify",
+      },
+      {
+        label: "Questions",
+        body: "Pricing, payment, timing and retakes.",
+        href: "/faq",
+      },
+      {
+        label: "Speaker booking",
+        body: "Bring a GN Academy talk to your school or team.",
+        href: "/speaker-booking",
+      },
+      {
+        label: "For companies",
+        body: "Hire verified talent or train your team.",
+        href: "/companies",
+      },
+      { label: "Blog", body: "Practical notes on AI at work.", href: "/blog" },
+      { label: "About", body: "Who runs GN Academy and why.", href: "/about" },
+    ],
+  },
+
   employers: {
     heading: "If you are hiring",
     body: "Ask for the code. Check it in five seconds, no account needed.",
@@ -172,7 +237,7 @@ export const landing = {
   finalCta: {
     heading: "Turn the claim into something checkable",
     body: "Free account, free test, free starting course.",
-    primary: { label: "Create your free account", href: "/signup" },
-    secondary: { label: "Sign in", href: "/login" },
+    primary: { label: "Enroll now", href: "/signup?next=%2Fcertifications" },
+    secondary: { label: "Log in", href: "/login" },
   },
 } as const;
