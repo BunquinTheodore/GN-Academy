@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { nav } from "@/content/site";
@@ -28,9 +28,25 @@ function isNavLinkActive(pathname: string, href: string) {
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const root = useRef<HTMLDivElement>(null);
+
+  // Escape or a tap outside closes the sheet, the same as every GN site menu.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
 
   return (
-    <div className="min-[1120px]:hidden">
+    <div ref={root} className="min-[1120px]:hidden">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -65,7 +81,8 @@ export function MobileNav() {
             : "invisible grid-rows-[0fr] border-transparent",
         )}
       >
-        <div className="min-h-0 overflow-hidden">
+        {/* Capped to the screen under the header so short phones can scroll the sheet. */}
+        <div className={cn("min-h-0 overflow-hidden", open && "max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain")}>
         <nav aria-label="Main" className="flex flex-col px-5 py-3">
           {nav.links.map((link, index) => {
             const active = isNavLinkActive(pathname, link.href);
