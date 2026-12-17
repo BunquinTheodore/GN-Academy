@@ -1098,3 +1098,15 @@ hold obvious prose. The first sweep queried `questions`, `lessons`, `posts` and
 `certifications`, reported clean, and left eighteen em dashes sitting in
 `assessments.title`. The honest query walks `information_schema` and tests
 `to_jsonb(t)::text` per table.
+
+## Changelog
+
+### 2026-12-17: UI redesign ([PR #1](https://github.com/BunquinTheodore/GN-Academy/pull/1))
+
+- Redesigned landing page with shorter copy, new hero, regrouped footer and a compact certifications list.
+- Sign-in and sign-up restyled to fit a 1280x700 window. Validation unchanged.
+- Light and dark themes only, dark by default. A stored `system` value migrates to dark.
+- Added Lenis smooth scroll, a loading screen and a navigation progress line.
+- Fixed in review: the smooth-scroll click handler swallowed links that change only the query string (blog category filters).
+- Note: `RESEND_API_KEY` is set for Production only on Vercel, so preview deployments fail at build until it is added to Preview.
+- Open: `@designcodeio/threeui` is no longer used and can be removed.
