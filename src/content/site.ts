@@ -60,17 +60,15 @@ export const home = {
 } as const;
 
 export const footer = {
-  blurb:
-    "GN Academy helps Filipinos build practical foundations, prove what they know, and connect with employers who value verified skills. Beyond the platform, the team brings AI, blockchain and tech education access to university campuses directly.",
+  blurb: "Practical courses and verifiable certificates for Filipinos.",
   columns: [
     {
-      heading: "Platform",
+      heading: "Academy",
       links: [
         { label: "AI Readiness Test", href: "/ai-test" },
-        { label: "Credentials Verification", href: "/verify" },
+        { label: "Verify a credential", href: "/verify" },
         { label: "How it works", href: "/faq" },
         { label: "Blog", href: "/blog" },
-        { label: "Speaker booking", href: "/speaker-booking" },
       ],
     },
     {
@@ -81,13 +79,17 @@ export const footer = {
       ],
     },
     {
-      heading: "Legal",
+      heading: "Contact",
       links: [
-        { label: "Privacy policy", href: "/privacy" },
-        { label: "Terms of service", href: "/terms" },
-        { label: "Data requests", href: "/data-request" },
+        { label: "Email us", href: `mailto:${site.contactEmail}` },
+        { label: "Book a speaker", href: "/speaker-booking" },
       ],
     },
+  ],
+  legal: [
+    { label: "Privacy policy", href: "/privacy" },
+    { label: "Terms of service", href: "/terms" },
+    { label: "Data requests", href: "/data-request" },
   ],
   // Decided 2026-08-25: GN Academy credits GN Ventures as "powered by", and
   // it sits here rather than in the hero — the attribution is provenance a

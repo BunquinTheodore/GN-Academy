@@ -106,11 +106,11 @@ export default async function DashboardLayout({
         <div className="flex h-14 items-center gap-2.5 border-b border-border px-4">
           <Link href="/" className="flex items-center gap-2.5">
             <Image
-              src="/brand/gn-academy-logo.png"
+              src="/brand/gn-academy-logo-mark.png"
               alt=""
-              width={512}
-              height={512}
-              className="size-7 rounded-md bg-black object-contain"
+              width={345}
+              height={258}
+              className="h-8 w-auto rounded-md bg-black"
             />
             <span className="font-display text-base font-semibold">
               GN Academy
@@ -159,11 +159,11 @@ export default async function DashboardLayout({
           <div className="flex h-14 items-center justify-between gap-3 px-4">
             <Link href="/dashboard" className="flex items-center gap-2.5">
               <Image
-                src="/brand/gn-academy-logo.png"
+                src="/brand/gn-academy-logo-mark.png"
                 alt=""
-                width={512}
-                height={512}
-                className="size-7 rounded-md bg-black object-contain"
+                width={345}
+                height={258}
+                className="h-8 w-auto rounded-md bg-black"
               />
               <span className="font-display text-base font-semibold">
                 GN Academy
@@ -195,7 +195,7 @@ export default async function DashboardLayout({
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="inline-flex min-h-10 shrink-0 snap-start items-center rounded-md px-3 text-sm whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground"
+                    className="inline-flex min-h-10 shrink-0 snap-start items-center rounded-full px-3 text-sm whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground"
                   >
                     {item.label}
                   </Link>

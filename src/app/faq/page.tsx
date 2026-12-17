@@ -33,14 +33,13 @@ export default function FaqPage() {
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-16 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-12 sm:px-6 sm:py-16">
         <div className="max-w-2xl">
           <h1 className="font-display text-3xl font-semibold text-balance sm:text-4xl">
             How it works, and what people ask about it
           </h1>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            The mechanism on the left, the questions it usually raises on the
-            right. If yours is not here, email{" "}
+            If your question is not here, email{" "}
             <a className="underline" href={`mailto:${site.contactEmail}`}>
               {site.contactEmail}
             </a>
@@ -49,7 +48,7 @@ export default function FaqPage() {
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
-          <div className="glass-panel gn-shine overflow-hidden rounded-2xl p-6 sm:p-8">
+          <div className="glass-panel overflow-hidden rounded-2xl p-6 sm:p-8">
             <h2 className="font-display text-lg font-semibold sm:text-xl">
               {landing.ladder.heading}
             </h2>
@@ -68,7 +67,7 @@ export default function FaqPage() {
             </ol>
           </div>
 
-          <div className="glass-panel gn-shine overflow-hidden rounded-2xl p-6 sm:p-8">
+          <div className="glass-panel overflow-hidden rounded-2xl p-6 sm:p-8">
             <h2 className="font-display text-lg font-semibold sm:text-xl">
               Common questions
             </h2>

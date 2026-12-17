@@ -56,11 +56,8 @@ export default function SpeakerBookingPage() {
       <SiteHeader />
 
       <main className="flex-1">
-        <section className="mx-auto w-full max-w-6xl px-4 pt-14 pb-4 sm:pt-16">
-          <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-            {advocacy.speakerBooking.eyebrow}
-          </p>
-          <h1 className="font-display mt-3 max-w-2xl text-3xl font-semibold text-balance sm:text-4xl">
+        <section className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6 sm:pt-16">
+          <h1 className="font-display max-w-2xl text-3xl font-semibold text-balance sm:text-4xl">
             {advocacy.speakerBooking.heading}
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
@@ -72,7 +69,7 @@ export default function SpeakerBookingPage() {
         {/* Same max-w-6xl as the imagery grid below, so the form card reads
             as wide as the two photos side by side rather than a narrower
             column floating above them. */}
-        <section className="mx-auto w-full max-w-6xl px-4 py-10">
+        <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
           <h2 className="font-display text-xl font-semibold sm:text-2xl">
             {advocacy.speakerBooking.form.heading}
           </h2>
@@ -97,7 +94,7 @@ export default function SpeakerBookingPage() {
         </section>
 
         {/* ── On-stage imagery ────────────────────────────────────────── */}
-        <section className="mx-auto w-full max-w-6xl px-4 pb-20">
+        <section className="mx-auto w-full max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {advocacy.speakerBooking.imagery.map((photo) => (
               <StagePhoto key={photo.file} file={photo.file} alt={photo.alt} />

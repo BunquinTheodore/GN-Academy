@@ -166,7 +166,7 @@ export default async function VerifyCodePage({
           </div>
 
           {credential.competencies && credential.competencies.length > 0 && (
-            <div className="glass-panel-bright gn-shine overflow-hidden mt-6 flex flex-col gap-3 rounded-lg p-5">
+            <div className="glass-panel-bright overflow-hidden mt-6 flex flex-col gap-3 rounded-lg p-5">
               <h2 className="text-sm font-semibold">Assessed competencies</h2>
               {credential.competencies.map((c) => (
                 <div key={c.key} className="flex flex-col gap-1">

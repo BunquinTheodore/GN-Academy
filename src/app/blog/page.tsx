@@ -34,7 +34,7 @@ export default async function BlogPage({
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:py-16">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-12 sm:px-6 sm:py-16">
         <h1 className="font-display text-3xl font-semibold sm:text-4xl">
           Blog
         </h1>
@@ -87,7 +87,7 @@ export default async function BlogPage({
               <li key={post.id}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="glass-panel-bright-fill gn-shine overflow-hidden group flex flex-col gap-2 rounded-lg border border-border p-6 transition-colors hover:border-primary/50"
+                  className="glass-panel-bright-fill overflow-hidden group flex flex-col gap-2 rounded-lg border border-border p-6 transition-colors hover:border-primary/50"
                 >
                   <div className="flex flex-wrap items-center gap-3">
                     <Badge variant="secondary">{post.category}</Badge>

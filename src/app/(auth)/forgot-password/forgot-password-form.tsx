@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AuthCard, AuthEyebrow } from "../auth-card";
+import { AuthCard } from "../auth-card";
 
 export function ForgotPasswordForm() {
   const [serverError, setServerError] = useState<string | null>(null);
@@ -41,8 +41,7 @@ export function ForgotPasswordForm() {
   if (sentTo) {
     return (
       <AuthCard className="mx-auto w-full max-w-sm">
-        <AuthEyebrow>Trouble signing in?</AuthEyebrow>
-        <h1 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">
+        <h1 className="font-display text-2xl">
           Check your email
         </h1>
         <p className="mt-4 text-sm text-muted-foreground">
@@ -60,8 +59,7 @@ export function ForgotPasswordForm() {
 
   return (
     <AuthCard className="mx-auto w-full max-w-sm">
-      <AuthEyebrow>Trouble signing in?</AuthEyebrow>
-      <h1 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">
+      <h1 className="font-display text-2xl">
         Reset your password
       </h1>
       <p className="mt-1 text-sm text-muted-foreground">

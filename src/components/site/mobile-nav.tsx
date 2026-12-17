@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
 import { nav } from "@/content/site";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 /**
@@ -37,30 +37,50 @@ export function MobileNav() {
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="flex size-10 shrink-0 items-center justify-center rounded-md text-foreground hover:bg-accent"
+        className="flex size-10 shrink-0 items-center justify-center rounded-full text-foreground transition-[background-color,scale] duration-200 hover:bg-accent active:scale-90"
       >
-        {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
+        <span aria-hidden className="relative block h-3.5 w-5">
+          {[
+            open ? "top-1.5 rotate-45" : "top-0",
+            open ? "top-1.5 scale-x-0 opacity-0" : "top-1.5",
+            open ? "top-1.5 -rotate-45" : "top-3",
+          ].map((state, i) => (
+            <span
+              key={i}
+              className={cn(
+                "absolute left-0 h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                state,
+              )}
+            />
+          ))}
+        </span>
       </button>
 
       <div
         id="mobile-nav-panel"
         className={cn(
-          "absolute inset-x-0 top-full z-40 border-b border-border bg-background shadow-lg",
-          open ? "block" : "hidden",
+          "absolute inset-x-0 top-full z-40 grid border-b bg-background transition-[grid-template-rows,visibility,border-color,box-shadow] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          open
+            ? "visible grid-rows-[1fr] border-border shadow-lg"
+            : "invisible grid-rows-[0fr] border-transparent",
         )}
       >
+        <div className="min-h-0 overflow-hidden">
         <nav aria-label="Main" className="flex flex-col px-5 py-3">
-          {nav.links.map((link) => {
+          {nav.links.map((link, index) => {
             const active = isNavLinkActive(pathname, link.href);
 
             return (
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={open}
                 onClick={() => setOpen(false)}
                 aria-current={active ? "page" : undefined}
+                style={{ transitionDelay: open ? `${80 + index * 60}ms` : "0ms" }}
                 className={cn(
-                  "relative rounded-md px-3 py-3 pl-4 font-ui text-sm font-medium tracking-[0.05em] uppercase transition-colors",
+                  "relative rounded-full px-3 py-3 pl-4 font-ui text-sm font-medium tracking-[0.05em] uppercase transition duration-300 motion-reduce:transition-none",
+                  open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0",
                   active
                     ? "bg-primary/10 text-primary"
                     : "text-foreground hover:bg-accent hover:text-primary",
@@ -78,6 +98,13 @@ export function MobileNav() {
             );
           })}
         </nav>
+        <div className="mx-5 flex items-center justify-between border-t border-border py-3 pl-4">
+          <span className="font-ui text-sm font-medium tracking-[0.05em] uppercase">
+            Theme
+          </span>
+          <ThemeToggle />
+        </div>
+        </div>
       </div>
     </div>
   );

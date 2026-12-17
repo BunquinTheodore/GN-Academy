@@ -18,7 +18,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { GoogleMark } from "@/components/google-mark";
-import { AuthEyebrow } from "../auth-card";
 import { PasswordInput } from "../password-input";
 import { SignupHero } from "./signup-hero";
 
@@ -70,16 +69,10 @@ export function SignupForm() {
     <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-2xl border border-border bg-card shadow-sm md:grid md:grid-cols-2">
       <SignupHero />
 
-      <div className="p-6 sm:p-8">
-        <AuthEyebrow>Create account</AuthEyebrow>
-        <h1 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">
-          Register
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Free to join. Your test results and progress are saved to it.
-        </p>
+      <div className="p-5 sm:px-8 sm:py-6">
+        <h1 className="font-display text-2xl">Create your account</h1>
 
-        <div className="mt-6 flex flex-col gap-6">
+        <div className="mt-4 flex flex-col gap-3">
           {serverError && (
             <Alert variant="destructive">
               <AlertDescription>{serverError}</AlertDescription>
@@ -89,9 +82,10 @@ export function SignupForm() {
           <Button
             type="button"
             variant="outline"
-            className="h-12 w-full rounded-full"
+            className="h-11 w-full rounded-full"
             onClick={onGoogle}
             disabled={pending}
+            aria-busy={googlePending}
           >
             <GoogleMark className="size-4" />
             {googlePending ? "Waiting for Google…" : "Continue with Google"}
@@ -105,15 +99,16 @@ export function SignupForm() {
 
           <form
             onSubmit={form.handleSubmit(onSubmit)}
-            className="flex flex-col gap-4"
+            className="flex flex-col gap-3"
             noValidate
           >
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <Label htmlFor="fullName">Full name</Label>
               <Input
                 id="fullName"
+                className="h-11 scroll-my-24"
                 autoComplete="name"
-                placeholder="Jane Trader"
+                placeholder="Juan dela Cruz"
                 {...form.register("fullName")}
                 aria-invalid={!!form.formState.errors.fullName}
               />
@@ -124,10 +119,11 @@ export function SignupForm() {
               )}
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <Label htmlFor="email">Email address</Label>
               <Input
                 id="email"
+                className="h-11 scroll-my-24"
                 type="email"
                 autoComplete="email"
                 inputMode="email"
@@ -142,10 +138,11 @@ export function SignupForm() {
               )}
             </div>
 
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1">
               <Label htmlFor="password">Password</Label>
               <PasswordInput
                 id="password"
+                className="h-11 scroll-my-24"
                 autoComplete="new-password"
                 {...form.register("password")}
                 aria-invalid={!!form.formState.errors.password}
@@ -164,17 +161,16 @@ export function SignupForm() {
               render={({ field }) => (
                 <label
                   htmlFor="marketingConsent"
-                  className="flex min-h-11 items-start gap-3 text-sm text-muted-foreground"
+                  className="flex min-h-11 items-center gap-3 text-sm text-muted-foreground"
                 >
                   <Checkbox
                     id="marketingConsent"
                     checked={field.value}
                     onCheckedChange={(v) => field.onChange(v === true)}
-                    className="mt-0.5"
+                    
                   />
                   <span>
-                    Send me course updates and career tips by email. This is
-                    optional, and you can turn it off any time.
+                    Email me course updates and career tips (optional)
                   </span>
                 </label>
               )}
@@ -182,15 +178,16 @@ export function SignupForm() {
 
             <Button
               type="submit"
-              className="mt-1 h-12 w-full rounded-full"
+              className="h-11 w-full rounded-full"
               disabled={pending}
+              aria-busy={form.formState.isSubmitting}
             >
               {form.formState.isSubmitting
                 ? "Creating your account…"
                 : "Sign up"}
             </Button>
 
-            <p className="text-xs text-muted-foreground">
+            <p className="text-center text-xs text-muted-foreground">
               By creating an account you agree to the{" "}
               <Link href="/terms" className="underline underline-offset-4">
                 terms of service

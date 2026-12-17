@@ -62,7 +62,7 @@ function PhotoMarqueeRow({
             {photos.map((photo) => (
               <div
                 key={photo.file}
-                className="glass-panel gn-shine relative aspect-[4/3] w-64 shrink-0 overflow-hidden rounded-xl border border-border sm:w-80"
+                className="glass-panel relative aspect-[4/3] w-64 shrink-0 overflow-hidden rounded-xl border border-border sm:w-80"
               >
                 <Image
                   src={`/proof-of-work/campus/optimized/${photo.file}`}
@@ -87,7 +87,7 @@ function PhotoGridFallback() {
       {advocacy.gallery.photos.map((photo) => (
         <div
           key={photo.file}
-          className="glass-panel gn-shine relative aspect-[4/3] overflow-hidden rounded-xl border border-border"
+          className="glass-panel relative aspect-[4/3] overflow-hidden rounded-xl border border-border"
         >
           <Image
             src={`/proof-of-work/campus/optimized/${photo.file}`}
@@ -120,13 +120,10 @@ export function ProofOfWorkGallery() {
   return (
     <section
       id="proof-of-work"
-      className="mx-auto w-full max-w-6xl px-4 py-14 sm:py-16"
+      className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16"
     >
       <Reveal className="max-w-2xl">
-        <p className="text-xs font-semibold tracking-[0.16em] text-primary uppercase">
-          {advocacy.intro.eyebrow}
-        </p>
-        <h2 className="font-display mt-3 text-2xl font-semibold text-balance sm:text-3xl">
+        <h2 className="font-display text-2xl font-semibold text-balance sm:text-3xl">
           {advocacy.intro.heading}
         </h2>
         <p className="mt-4 leading-relaxed text-muted-foreground">

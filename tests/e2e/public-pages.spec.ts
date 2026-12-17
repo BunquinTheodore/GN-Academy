@@ -3,14 +3,14 @@ import { expect, test } from "@playwright/test";
 test("the landing page sells and sends visitors to sign up", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    /earn proof that your skills are real/i,
+    /learn the skill. show the proof/i,
   );
   await expect(
     page.getByRole("link", { name: /take the free ai skills test/i }).first(),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
-      name: /knowledge gets you started. proof helps you move forward/i,
+      name: /proof that moves you forward/i,
     }),
   ).toBeVisible();
   await expect(page.getByText("A public page, not a PDF")).toHaveCount(0);
@@ -44,7 +44,7 @@ test("protected dashboard redirects logged-out visitors to login", async ({
 }) => {
   await page.goto("/dashboard");
   await expect(page).toHaveURL(/\/login\?next=%2Fdashboard/);
-  await expect(page.getByRole("heading", { name: "Sign in" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();
 });
 
 test("admin area is hidden from logged-out visitors", async ({ page }) => {
@@ -54,8 +54,8 @@ test("admin area is hidden from logged-out visitors", async ({ page }) => {
 
 test("login page links to signup and forgot password", async ({ page }) => {
   await page.goto("/login");
-  await expect(page.getByRole("link", { name: "Create an account" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Forgot password?" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sign up" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Forgot your password?" })).toBeVisible();
 });
 
 test("legal pages exist and are marked as drafts", async ({ page }) => {

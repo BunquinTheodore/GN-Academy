@@ -1,15 +1,24 @@
 "use client";
 
-import { ThemeProvider as NextThemeProvider } from "next-themes";
-import type { ReactNode } from "react";
+import { ThemeProvider as NextThemeProvider, useTheme } from "next-themes";
+import { useEffect, type ReactNode } from "react";
+
+/** Visitors from before "System" was removed still have it in localStorage. */
+function RetireSystemTheme() {
+  const { theme, setTheme } = useTheme();
+  useEffect(() => {
+    if (theme && theme !== "light" && theme !== "dark") setTheme("dark");
+  }, [theme, setTheme]);
+  return null;
+}
 
 /**
  * Theme handling for the whole site.
  *
  * `attribute="class"` puts `class="dark"` on <html>, which is what the
- * `@custom-variant dark` rule in globals.css keys off. The default is the
- * visitor's own system setting rather than a choice we make for them, and
- * whatever they pick is remembered.
+ * `@custom-variant dark` rule in globals.css keys off. Two themes only, dark
+ * by default (the GN mark is drawn for a dark plate), and whatever the visitor
+ * picks is remembered.
  */
 export function ThemeProvider({
   children,
@@ -21,8 +30,10 @@ export function ThemeProvider({
   return (
     <NextThemeProvider
       attribute="class"
-      defaultTheme="system"
-      enableSystem
+      defaultTheme="dark"
+      enableSystem={false}
+      // Maps a stored "system" to dark before first paint, so it never flashes.
+      value={{ light: "light", dark: "dark", system: "dark" }}
       // The colour swap during a theme change looks like a flicker on a slow
       // phone if every transition animates at once.
       disableTransitionOnChange
@@ -32,6 +43,7 @@ export function ThemeProvider({
       // nonce directly rather than through <JsonLd>-style wiring.
       nonce={nonce}
     >
+      <RetireSystemTheme />
       {children}
     </NextThemeProvider>
   );

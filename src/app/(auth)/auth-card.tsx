@@ -10,19 +10,11 @@ export function AuthCard({
   return (
     <div
       className={cn(
-        "glass-panel-bright gn-shine overflow-hidden rounded-2xl p-6 shadow-sm sm:p-8",
+        "rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6",
         className,
       )}
     >
       {children}
     </div>
-  );
-}
-
-export function AuthEyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="text-xs font-semibold tracking-widest text-primary uppercase">
-      {children}
-    </p>
   );
 }

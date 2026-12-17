@@ -7,7 +7,6 @@ import { listPublishedCertifications } from "@/lib/db/certifications";
 import { formatPhp } from "@/lib/format";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
@@ -40,14 +39,13 @@ export default async function CertificationsPage() {
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:py-16">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-12 sm:px-6 sm:py-16">
         <div className="max-w-2xl">
           <h1 className="font-display text-3xl font-semibold sm:text-4xl">
             Certifications
           </h1>
           <p className="mt-3 text-muted-foreground">
-            Every certification ends in a scored exam and a credential with a
-            public verification page. No participation certificates.
+            Pass the exam, get a credential anyone can verify.
           </p>
         </div>
 
@@ -68,46 +66,54 @@ export default async function CertificationsPage() {
             </Button>
           </div>
         ) : (
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {certifications.map((cert) => (
-              <Link
-                key={cert.id}
-                href={`/certifications/${cert.slug}`}
-                className="glass-panel-bright-fill gn-shine overflow-hidden group flex flex-col gap-4 rounded-lg border border-border p-6 transition-colors hover:border-primary/50"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <Badge variant="secondary">
-                    {LEVEL_LABEL[cert.level] ?? cert.level}
-                  </Badge>
-                  <p className="font-mono text-sm">
-                    {cert.is_free
-                      ? "Free"
-                      : cert.price_php
-                        ? formatPhp(cert.price_php)
-                        : ""}
-                  </p>
-                </div>
-                <div>
-                  <h2 className="heading-plain text-xl group-hover:text-primary">
-                    {cert.title}
-                  </h2>
-                  {cert.subtitle && (
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {cert.subtitle}
-                    </p>
-                  )}
-                </div>
-                <p className="text-sm text-muted-foreground">{cert.summary}</p>
-                <p className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-primary">
-                  View certification
-                  <ArrowRight
-                    className="size-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden
-                  />
-                </p>
-              </Link>
-            ))}
-          </div>
+          <ul className="mt-10 divide-y divide-border border-y border-border">
+            {certifications.map((cert) => {
+              const price = cert.is_free
+                ? "Free"
+                : cert.price_php
+                  ? formatPhp(cert.price_php)
+                  : null;
+              return (
+                <li key={cert.id}>
+                  <Link
+                    href={`/certifications/${cert.slug}`}
+                    className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 rounded-lg px-2 py-5 outline-none transition-colors hover:bg-card focus-visible:ring-3 focus-visible:ring-ring/50 sm:px-4 md:grid-cols-[1fr_auto_auto]"
+                  >
+                    <div className="min-w-0">
+                      <h2 className="heading-plain text-lg group-hover:text-primary">
+                        {cert.title}
+                      </h2>
+                      {cert.subtitle && (
+                        <p className="mt-0.5 text-sm text-muted-foreground">
+                          {cert.subtitle}
+                        </p>
+                      )}
+                    </div>
+                    <div className="col-span-2 row-start-2 flex flex-wrap gap-2 font-ui text-xs font-medium md:col-span-1 md:row-start-auto">
+                      <span className="rounded-2xl rounded-bl-sm border border-border bg-card px-3 py-1.5">
+                        {LEVEL_LABEL[cert.level] ?? cert.level}
+                      </span>
+                      {price && (
+                        <span
+                          className={
+                            cert.is_free
+                              ? "rounded-2xl rounded-bl-sm bg-brand px-3 py-1.5 text-brand-foreground"
+                              : "rounded-2xl rounded-bl-sm bg-muted px-3 py-1.5 tabular-nums"
+                          }
+                        >
+                          {price}
+                        </span>
+                      )}
+                    </div>
+                    <ArrowRight
+                      className="col-start-2 row-start-1 size-5 text-primary transition-transform group-hover:translate-x-0.5 md:col-start-3"
+                      aria-hidden
+                    />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </main>
       <SiteFooter />

@@ -17,7 +17,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { GoogleMark } from "@/components/google-mark";
-import { AuthCard, AuthEyebrow } from "../auth-card";
+import { AuthCard } from "../auth-card";
 import { PasswordInput } from "../password-input";
 
 export function LoginForm() {
@@ -61,15 +61,9 @@ export function LoginForm() {
 
   return (
     <AuthCard className="mx-auto w-full max-w-sm">
-      <AuthEyebrow>Welcome back</AuthEyebrow>
-      <h1 className="mt-1 font-display text-2xl font-semibold sm:text-3xl">
-        Log in
-      </h1>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Pick up where you left off.
-      </p>
+      <h1 className="font-display text-2xl">Log in</h1>
 
-      <div className="mt-6 flex flex-col gap-6">
+      <div className="mt-4 flex flex-col gap-3">
         {serverError && (
           <Alert variant="destructive">
             <AlertDescription>{serverError}</AlertDescription>
@@ -79,9 +73,10 @@ export function LoginForm() {
         <Button
           type="button"
           variant="outline"
-          className="h-12 w-full rounded-full"
+          className="h-11 w-full rounded-full"
           onClick={onGoogle}
           disabled={pending}
+          aria-busy={googlePending}
         >
           <GoogleMark className="size-4" />
           {googlePending ? "Waiting for Google…" : "Sign in with Google"}
@@ -95,13 +90,14 @@ export function LoginForm() {
 
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-3"
           noValidate
         >
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1">
             <Label htmlFor="email">Email address</Label>
             <Input
               id="email"
+              className="h-11 scroll-my-24"
               type="email"
               autoComplete="email"
               inputMode="email"
@@ -116,10 +112,11 @@ export function LoginForm() {
             )}
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1">
             <Label htmlFor="password">Password</Label>
             <PasswordInput
               id="password"
+              className="h-11 scroll-my-24"
               autoComplete="current-password"
               {...form.register("password")}
               aria-invalid={!!form.formState.errors.password}
@@ -133,8 +130,9 @@ export function LoginForm() {
 
           <Button
             type="submit"
-            className="mt-2 h-12 w-full rounded-full"
+            className="mt-1 h-11 w-full rounded-full"
             disabled={pending}
+            aria-busy={form.formState.isSubmitting}
           >
             {form.formState.isSubmitting ? "Signing in…" : "Log in"}
           </Button>
@@ -149,7 +147,7 @@ export function LoginForm() {
             Sign up
           </Link>
         </p>
-        <p className="-mt-4 text-center text-sm text-muted-foreground">
+        <p className="-mt-1 text-center text-sm text-muted-foreground">
           <Link
             href="/forgot-password"
             className="underline-offset-4 hover:underline"

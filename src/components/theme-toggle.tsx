@@ -1,22 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const OPTIONS = [
   { value: "light", label: "Light", icon: Sun },
   { value: "dark", label: "Dark", icon: Moon },
-  { value: "system", label: "System", icon: Monitor },
 ] as const;
 
 /**
- * A three-way theme switch: light, dark, or follow the device.
- *
- * "System" is a real option rather than a hidden default, because a phone that
- * switches to dark at sunset should take the site with it, and someone who has
- * set that up should be able to see that the site is honouring it.
+ * A two-way theme switch: light or dark. Dark is the default (see
+ * theme-provider.tsx).
  *
  * Nothing renders until after mount. The server has no idea which theme the
  * visitor prefers, so drawing the highlighted state before hydration would
@@ -29,11 +26,34 @@ export function ThemeToggle({ className }: { className?: string }) {
 
   useEffect(() => setMounted(true), []);
 
+  function changeTheme(value: string, origin: HTMLElement | null) {
+    const root = document.documentElement;
+    if (
+      value === theme ||
+      !origin ||
+      !document.startViewTransition ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return setTheme(value);
+    }
+    const r = origin.getBoundingClientRect();
+    root.style.setProperty("--gn-wipe-x", `${r.left + r.width / 2}px`);
+    root.style.setProperty("--gn-wipe-y", `${r.top + r.height / 2}px`);
+    root.dataset.themeWipe = "";
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setTheme(value));
+      // next-themes applies the class in an effect; the snapshot needs it now.
+      root.classList.remove("light", "dark");
+      root.classList.add(value);
+    });
+    transition.finished.finally(() => delete root.dataset.themeWipe);
+  }
+
   if (!mounted) {
     return (
       <div
         aria-hidden
-        className={cn("h-9 w-[6.75rem] rounded-full border border-border", className)}
+        className={cn("h-12 w-[5.625rem] rounded-full min-[1120px]:h-[34px] min-[1120px]:w-[62px] border border-border", className)}
       />
     );
   }
@@ -43,7 +63,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Colour theme"
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border border-border p-0.5 sm:gap-0.5",
+        "inline-flex items-center gap-0.5 rounded-full border border-border p-[3px]",
         className,
       )}
     >
@@ -66,7 +86,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             // keys move focus (and selection) between the other options
             // instead of leaving all three independently tabbable.
             tabIndex={active ? 0 : -1}
-            onClick={() => setTheme(option.value)}
+            onClick={(e) => changeTheme(option.value, e.currentTarget)}
             onKeyDown={(e) => {
               if (
                 e.key !== "ArrowRight" &&
@@ -81,17 +101,17 @@ export function ThemeToggle({ className }: { className?: string }) {
               const nextIndex =
                 (index + (forward ? 1 : -1) + OPTIONS.length) % OPTIONS.length;
               const nextOption = OPTIONS[nextIndex];
-              setTheme(nextOption.value);
+              changeTheme(nextOption.value, buttonRefs.current[nextIndex]);
               buttonRefs.current[nextIndex]?.focus();
             }}
             className={cn(
-              "flex size-10 items-center justify-center rounded-full transition-colors sm:size-8",
+              "flex size-10 items-center justify-center rounded-full transition-colors duration-200 min-[1120px]:size-[26px]",
               active
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                ? "bg-foreground/10 text-foreground"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
-            <Icon className="size-4" aria-hidden />
+            <Icon className="size-3.5" strokeWidth={1.6} aria-hidden />
           </button>
         );
       })}

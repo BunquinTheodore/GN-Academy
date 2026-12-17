@@ -24,7 +24,7 @@ export const advocacy = {
   intro: {
     eyebrow: "Beyond the platform",
     heading: "Bringing AI, blockchain and tech education to more campuses",
-    body: "Outside the courses on this site, the GN Ventures team runs talks, workshops and hackathon sessions that bring practical AI, blockchain and technology education directly to university students. Below are real photos from the talks, panels and expo stops the team has shown up for, proof of that work as it happens.",
+    body: "Talks, workshops and hackathons by the GN Ventures team, on real campuses.",
   },
 
   gallery: {

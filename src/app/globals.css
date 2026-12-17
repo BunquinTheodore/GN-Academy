@@ -160,41 +160,41 @@
 }
 
 .dark {
-  --ink: oklch(0.24 0.037 258);
-  --background: oklch(0.21 0.032 258);
-  --foreground: oklch(0.96 0.005 247);
-  --card: oklch(0.26 0.035 258);
-  --card-foreground: oklch(0.96 0.005 247);
-  --popover: oklch(0.26 0.035 258);
-  --popover-foreground: oklch(0.96 0.005 247);
+  --ink: oklch(0.19 0.006 260);
+  --background: oklch(0.145 0.004 260);
+  --foreground: oklch(0.96 0.003 247);
+  --card: oklch(0.19 0.006 260);
+  --card-foreground: oklch(0.96 0.003 247);
+  --popover: oklch(0.19 0.006 260);
+  --popover-foreground: oklch(0.96 0.003 247);
   --primary: oklch(0.86 0.19 122);
   --primary-foreground: oklch(0.18 0.012 250);
   --brand: oklch(0.897 0.192 122);
   --brand-foreground: oklch(0.18 0.012 250);
   --brand-cyan: oklch(0.748 0.135 220);
-  --secondary: oklch(0.31 0.035 258);
+  --secondary: oklch(0.25 0.008 260);
   --secondary-foreground: oklch(0.96 0.005 247);
-  --muted: oklch(0.31 0.035 258);
+  --muted: oklch(0.25 0.008 260);
   --muted-foreground: oklch(0.72 0.02 252);
-  --accent: oklch(0.31 0.035 258);
+  --accent: oklch(0.25 0.008 260);
   --accent-foreground: oklch(0.96 0.005 247);
   --destructive: oklch(0.66 0.2 25);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
   --ring: oklch(0.86 0.19 122);
   --verified: oklch(0.72 0.12 80);
-  --verified-foreground: oklch(0.21 0.032 258);
+  --verified-foreground: oklch(0.145 0.004 260);
   --verified-text: oklch(0.78 0.11 80);
   --chart-1: oklch(0.86 0.19 122);
   --chart-2: oklch(0.72 0.12 80);
   --chart-3: oklch(0.748 0.135 220);
   --chart-4: oklch(0.85 0.01 250);
   --chart-5: oklch(0.52 0.145 122);
-  --sidebar: oklch(0.26 0.035 258);
+  --sidebar: oklch(0.19 0.006 260);
   --sidebar-foreground: oklch(0.96 0.005 247);
   --sidebar-primary: oklch(0.86 0.19 122);
   --sidebar-primary-foreground: oklch(0.18 0.012 250);
-  --sidebar-accent: oklch(0.31 0.035 258);
+  --sidebar-accent: oklch(0.25 0.008 260);
   --sidebar-accent-foreground: oklch(0.96 0.005 247);
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: oklch(0.86 0.19 122);
@@ -239,8 +239,7 @@
 
 /*
  * The display role, deliberately UNLAYERED so it beats utilities like
- * `font-semibold`. Only Josefin's 300 face is shipped (mobile data), so any
- * other weight would be a browser-synthesised faux bold. Every h1, h2 and
+ * `font-semibold`. Josefin ships only 300, plus 700 for the hero h1. Every h1, h2 and
  * `.font-display` element is therefore Josefin Light, uppercase.
  *
  * Opt out with `.heading-plain` on the element, or on a container (lesson and
@@ -267,6 +266,17 @@ h2.heading-plain,
   text-transform: none;
   letter-spacing: normal;
   line-height: 1.3;
+}
+
+/*
+ * One fluid scale for display headings, 320px to desktop, in place of
+ * per-page breakpoint jumps. Unlayered, so it beats the text-* utilities.
+ */
+h1.font-display.text-3xl {
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+}
+h2.font-display.text-2xl {
+  font-size: clamp(1.25rem, 1rem + 1.25vw, 1.875rem);
 }
 
 /*
@@ -514,432 +524,463 @@ h2.heading-plain,
 }
 
 /*
- * Glass material, for the advocacy surfaces (Proof of Work gallery, Speaker
- * Booking page and form).
- *
- * `.glass-panel` is a translucent surface, blurred and saturated, over
- * `--card`/`--background`, so it reads correctly against both the light
- * paper and dark plate without a separate dark-mode override. The inset
- * highlight is a 1px line along the top edge only, standing in for a light
- * source above the page rather than a border running all the way round. The
- * shadow is tinted toward `--brand` instead of pure black, so the panels
- * read as this product's glass rather than a generic frosted card.
- *
- * `prefers-reduced-transparency: reduce` gets a solid fallback: the blur and
- * saturation are dropped and the surface becomes an ordinary opaque card, so
- * nothing behind it shows through for someone who asked not to see that.
+ * Card surfaces: a solid card colour and a hairline border. No sweep, no glow.
+ * `-fill` has no border of its own, for cards that set `border-border` and a
+ * hover border colour as utilities.
  */
-.glass-panel {
-  background: color-mix(in oklch, var(--card) 62%, transparent);
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  box-shadow:
-    inset 0 1px 0 0 color-mix(in oklch, var(--brand) 35%, white 65%),
-    0 1px 2px 0 color-mix(in oklch, var(--brand) 12%, transparent),
-    0 20px 40px -20px color-mix(in oklch, var(--brand) 35%, transparent);
-  border: 1px solid color-mix(in oklch, var(--border) 80%, transparent);
+.glass-panel,
+.glass-panel-bright,
+.glass-panel-bright-fill {
+  background: color-mix(in oklch, var(--card) 88%, transparent);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 6%);
 }
-
+.glass-panel,
+.glass-panel-bright {
+  border: 1px solid var(--border);
+}
 .glass-panel-strong {
-  background: color-mix(in oklch, var(--card) 78%, transparent);
+  background: var(--card);
 }
-
 @media (prefers-reduced-transparency: reduce) {
   .glass-panel,
-  .glass-panel-strong {
-    background: var(--card);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: inset 0 1px 0 0 color-mix(in oklch, var(--brand) 35%, white 65%);
-  }
-}
-
-/*
- * Bright glass, for every card-like surface across the site (course cards,
- * catalogue cards, blog cards, dashboard status cards, the shadcn `Card`
- * primitive). Same recipe family as `.glass-panel` — color-mix() over
- * `--card`/`--border`/`--brand` so it reads correctly in both themes with no
- * separate dark override — but lighter and more saturated, because a card
- * grid reads many small surfaces at once and wants to feel brighter/airier
- * than the one large advocacy panel `.glass-panel` was built for.
- *
- * `prefers-reduced-transparency: reduce` gets the same solid fallback as
- * `.glass-panel`: opaque `--card`, no blur, no shine sweep.
- */
-.glass-panel-bright {
-  background: color-mix(in oklch, var(--card) 70%, transparent);
-  backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
-  -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
-  box-shadow:
-    inset 0 1px 0 0 color-mix(in oklch, var(--brand) 45%, white 70%),
-    0 1px 2px 0 color-mix(in oklch, var(--brand) 14%, transparent),
-    0 16px 32px -18px color-mix(in oklch, var(--brand) 30%, transparent);
-  border: 1px solid color-mix(in oklch, var(--border) 70%, var(--brand) 15%);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .glass-panel-bright {
-    background: var(--card);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: inset 0 1px 0 0 color-mix(in oklch, var(--brand) 35%, white 65%);
-    border: 1px solid var(--border);
-  }
-}
-
-/*
- * Same recipe as `.glass-panel-bright` minus the `border` declaration, for
- * the cards that already carry a `border-border` (+ `hover:border-primary/*`)
- * utility of their own. `.glass-panel-bright`'s own unlayered `border`
- * shorthand would otherwise win the cascade over a layered Tailwind utility
- * and silently defeat that hover affordance.
- */
-.glass-panel-bright-fill {
-  background: color-mix(in oklch, var(--card) 70%, transparent);
-  backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
-  -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
-  box-shadow:
-    inset 0 1px 0 0 color-mix(in oklch, var(--brand) 45%, white 70%),
-    0 1px 2px 0 color-mix(in oklch, var(--brand) 14%, transparent),
-    0 16px 32px -18px color-mix(in oklch, var(--brand) 30%, transparent);
-}
-
-@media (prefers-reduced-transparency: reduce) {
+  .glass-panel-bright,
   .glass-panel-bright-fill {
     background: var(--card);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: inset 0 1px 0 0 color-mix(in oklch, var(--brand) 35%, white 65%);
   }
 }
 
 /*
- * The continuous shine: a diagonal light sweep, in CSS only, so it works
- * everywhere including the dashboard (§19.16 — product-critical content
- * cannot depend on the motion bundle). It lives on `::before`, absolutely
- * positioned and clipped by the card's own `overflow-hidden`, with
- * `pointer-events: none` and a negative `z-index` relative to content so it
- * never sits between a pointer and a control or between the sweep and text
- * (apply `.gn-shine` to an `overflow-hidden` `position: relative` ancestor
- * whose text content is itself `position: relative` — the shadcn Card and
- * the credential card both already are).
- *
- * `mix-blend-mode: soft-light` at low opacity means the sweep can only ever
- * lighten, never darken, so it cannot drop a light-on-dark or dark-on-light
- * pairing below its measured contrast ratio — verified against the
- * credential card's ink surface and the light "goal"/"locked" surfaces.
- *
- * `prefers-reduced-motion: reduce` drops the animation and keeps a single
- * static highlight in its resting position — "static shiny", not "no
- * shine" — matching the reduced-motion contract used by `.rise-in` etc.
- * `prefers-reduced-transparency: reduce` removes the sweep entirely, since
- * a moving translucent highlight is exactly the kind of effect that setting
- * asks not to see.
+ * Liquid-metal buttons, kept quiet: a flat face (padding-box) inside a 1px
+ * brushed-metal edge (border-box). No colour fringes, no scaling. On hover the
+ * highlight travels part-way round the edge. Unlayered, so it beats Tailwind's
+ * bg-* and border utilities.
  */
-@keyframes gn-shine-sweep {
-  0%,
-  15% {
-    transform: translate3d(-60%, -60%, 0) rotate(8deg);
-  }
-  55%,
-  100% {
-    transform: translate3d(60%, 60%, 0) rotate(8deg);
-  }
+@property --face-1 {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
 }
-
-.gn-shine {
-  position: relative;
-  isolation: isolate;
+@property --face-2 {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
 }
-
-.gn-shine::before {
-  content: "";
-  position: absolute;
-  inset: -20%;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(
-    100deg,
-    transparent 42%,
-    color-mix(in oklch, white 65%, var(--brand-cyan) 35%) 50%,
-    transparent 58%
-  );
-  opacity: 0.35;
-  mix-blend-mode: soft-light;
-  transform: translate3d(-60%, -60%, 0) rotate(8deg);
+@property --gn-ring {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .gn-shine::before {
-    animation: gn-shine-sweep 5.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
-    animation-delay: var(--gn-shine-delay, 0s);
-  }
+.button-metal {
+  --face-1: oklch(1 0 0);
+  --face-2: oklch(0.955 0.003 260);
+  --m-hi: oklch(0.9 0.004 260);
+  --m-lo: oklch(0.66 0.008 270);
+  color: var(--foreground);
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--face-1), var(--face-2)) padding-box,
+    conic-gradient(
+      from var(--gn-ring),
+      var(--m-lo), var(--m-hi) 12%, var(--m-lo) 32%,
+      var(--m-lo) 50%, var(--m-hi) 62%, var(--m-lo) 82%, var(--m-lo)
+    ) border-box;
+  box-shadow: 0 1px 2px oklch(0 0 0 / 8%);
+  transition:
+    --gn-ring 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    --face-1 0.2s ease,
+    --face-2 0.2s ease,
+    box-shadow 0.25s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
 }
-
-@media (prefers-reduced-transparency: reduce) {
-  .gn-shine::before {
-    display: none;
-  }
-}
-
-/*
- * Bright glass for buttons, same recipe family as `.glass-panel-bright`.
- * Layered per `data-variant` (set by the shared Button primitive) so each
- * variant's own brand color still shows through the glass rather than
- * every button reading identically. Unlayered, so it overrides the
- * Tailwind utility layer's `bg-*` classes the same way `.glass-panel-bright`
- * already overrides card backgrounds elsewhere in this file.
- */
-.button-glass {
-  backdrop-filter: blur(14px) saturate(190%) brightness(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.1);
-  border: 1px solid color-mix(in oklch, white 40%, transparent);
+.dark .button-metal {
+  --face-1: oklch(0.215 0.004 270);
+  --face-2: oklch(0.165 0.003 270);
+  --m-hi: oklch(0.62 0.006 260);
+  --m-lo: oklch(0.32 0.006 270);
   box-shadow:
-    inset 0 1px 0 0 color-mix(in oklch, white 60%, transparent),
-    0 1px 2px 0 color-mix(in oklch, var(--brand) 20%, transparent),
-    0 8px 20px -10px color-mix(in oklch, var(--brand) 45%, transparent);
+    inset 0 1px 0 oklch(1 0 0 / 5%),
+    0 1px 2px oklch(0 0 0 / 40%);
 }
-
-.button-glass[data-variant="default"] {
-  background: color-mix(in oklch, var(--primary) 80%, white 14%);
+/* Primary: the brand fill, with the same edge in lime. Both themes. */
+.button-metal[data-variant="default"],
+.dark .button-metal[data-variant="default"],
+.button-metal.sign-up-cta,
+.dark .button-metal.sign-up-cta {
+  --face-1: oklch(0.905 0.175 121);
+  --face-2: oklch(0.865 0.182 122);
+  --m-hi: oklch(0.965 0.09 117);
+  --m-lo: oklch(0.7 0.15 124);
+  color: var(--brand-foreground);
 }
-.button-glass[data-variant="default"]:hover {
-  background: color-mix(in oklch, var(--primary) 88%, white 18%);
+.button-metal:hover {
+  --gn-ring: 70deg;
+  --face-1: oklch(0.975 0.003 260);
+  --face-2: oklch(0.915 0.004 260);
 }
-
-.button-glass[data-variant="secondary"] {
-  background: color-mix(in oklch, var(--secondary) 78%, white 16%);
+.dark .button-metal:hover {
+  --face-1: oklch(0.285 0.005 270);
+  --face-2: oklch(0.235 0.004 270);
+  --m-hi: oklch(0.8 0.006 260);
+  --m-lo: oklch(0.46 0.006 270);
 }
-.button-glass[data-variant="secondary"]:hover {
-  background: color-mix(in oklch, var(--secondary) 86%, white 20%);
+.button-metal[data-variant="default"]:hover,
+.button-metal.sign-up-cta:hover {
+  --face-1: oklch(0.855 0.185 122);
+  --face-2: oklch(0.795 0.18 123);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 28%, transparent);
 }
-
-.button-glass[data-variant="outline"] {
-  background: color-mix(in oklch, var(--card) 65%, transparent);
-  border-color: color-mix(in oklch, var(--border) 70%, var(--brand) 20%);
+.dark .button-metal[data-variant="default"]:hover,
+.dark .button-metal.sign-up-cta:hover {
+  --face-1: oklch(0.975 0.105 116);
+  --face-2: oklch(0.935 0.15 119);
+  --m-hi: oklch(1 0.03 110);
+  --m-lo: oklch(0.88 0.16 120);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 32%, transparent);
 }
-.button-glass[data-variant="outline"]:hover {
-  background: color-mix(in oklch, var(--card) 78%, transparent);
+.button-metal:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
-
-@media (prefers-reduced-transparency: reduce) {
-  .button-glass {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: none;
-    border-color: var(--border);
+.button-metal:active {
+  filter: brightness(0.96);
+  box-shadow: inset 0 1px 3px oklch(0 0 0 / 18%);
+}
+.button-metal[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button-metal[aria-busy="true"] {
+    animation: gn-metal-spin 1.4s linear infinite;
   }
-  .button-glass[data-variant="default"] {
-    background: var(--primary);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-metal {
+    transition: none;
   }
-  .button-glass[data-variant="secondary"] {
-    background: var(--secondary);
-  }
-  .button-glass[data-variant="outline"] {
-    background: var(--background);
+}
+@keyframes gn-metal-spin {
+  to {
+    --gn-ring: 360deg;
   }
 }
 
 /*
- * The intro splash: a black frame with the wordmark, gone inside two seconds.
- *
- * Lives in the root layout, once, outside `{children}`. It has to be visible
- * the instant HTML paints, before any script runs, so it is a plain element
- * animated with `animation-delay` rather than a timer, per the same reasoning
- * as `.gn-rise-in` above: a JS-driven fade can leave the screen stuck black if
- * a chunk loads slowly. `pointer-events: none` from the first frame means it
- * never blocks a click on the real page underneath, and `aria-hidden="true"`
- * in the markup means it was never in the accessibility tree to begin with,
- * so nothing needs to be removed from it later. The last keyframe also sets
- * `visibility: hidden`, so a keyboard user tabbing through the page right
- * after load cannot land focus on anything under a fully-transparent layer.
- *
- * The Next.js App Router keeps a shared layout mounted across client-side
- * navigation between routes; only `{children}` swaps. Placed here, this
- * element is not part of `{children}`, so a `next/link` navigation cannot
- * remount it. It only ever plays on a real document load: first visit, a
- * fresh tab, or an actual refresh. No sessionStorage flag needed to gate it.
+ * Landing cover, same rule as GN Labs: it fills the window below the 65px
+ * header, and on desktop its type, spacing and photo scale with the window
+ * height so the whole hero fits without scrolling.
+ */
+/* The headline is sized from its column, so each sentence stays on one line. */
+.gn-hero-copy {
+  container-type: inline-size;
+}
+.gn-hero h1 {
+  font-size: clamp(1.5rem, 8.9cqi, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+}
+p {
+  text-wrap: pretty;
+}
+.gn-hero {
+  min-height: calc(100vh - 65px);
+  min-height: calc(100svh - 65px);
+  align-content: center;
+}
+@media (min-width: 768px) {
+  .gn-hero {
+    padding-block: min(5rem, 4svh);
+  }
+  .gn-hero h1 {
+    font-size: min(clamp(1.5rem, 8.9cqi, 4rem), 9svh);
+  }
+  .gn-hero-sub {
+    margin-top: min(1.5rem, 2.5svh);
+  }
+  .gn-hero-actions {
+    margin-top: min(2rem, 3svh);
+  }
+  .gn-hero-stats {
+    margin-top: min(3rem, 4svh);
+    padding-top: min(1.5rem, 2.5svh);
+  }
+  .gn-hero-media {
+    max-width: min(100%, calc((100svh - 65px - 8svh) * 0.8));
+  }
+}
+
+/*
+ * The intro splash: wordmark and a progress line, gone in 0.8s. Pure CSS, in the
+ * root layout outside {children}, so it plays on a real document load only and
+ * cannot get stuck if a script fails. pointer-events: none from the first frame.
  */
 .gn-splash {
   position: fixed;
   inset: 0;
   z-index: 9999;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: oklch(0 0 0);
+  gap: 1rem;
+  background: oklch(0.1 0.003 260);
   pointer-events: none;
 }
-
 .gn-splash-title {
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: clamp(1.5rem, 2.9vw + 0.9rem, 2.9rem);
-  letter-spacing: 0.04em;
+  font-size: clamp(1.5rem, 2.9vw + 0.9rem, 2.6rem);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: oklch(0.98 0 0);
-  text-shadow: 0 0 60px color-mix(in oklch, var(--brand) 35%, transparent);
 }
-
+.gn-splash-bar {
+  width: 9rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand);
+  transform-origin: left;
+}
 @media (prefers-reduced-motion: no-preference) {
   .gn-splash {
-    animation: gn-splash-out 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    animation-delay: 1s;
+    animation: gn-splash-out 0.3s cubic-bezier(0.76, 0, 0.24, 1) 0.5s forwards;
   }
   .gn-splash-title {
-    animation: gn-splash-title-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: gn-rise-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .gn-splash-bar {
+    animation: gn-splash-bar 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .gn-splash {
-    animation: gn-splash-out 0.2s linear forwards;
-    animation-delay: 0.15s;
+    animation: gn-splash-out 0.15s linear 0.1s forwards;
   }
 }
-
-@keyframes gn-splash-out {
-  0% {
-    opacity: 1;
-    transform: none;
+@keyframes gn-splash-bar {
+  from {
+    transform: scaleX(0);
   }
+}
+@keyframes gn-splash-out {
   99% {
     visibility: visible;
   }
   100% {
-    opacity: 0;
-    transform: scale(1.03);
+    transform: translateY(-100%);
     visibility: hidden;
   }
 }
 
-@keyframes gn-splash-title-in {
-  0% {
-    opacity: 0;
-    transform: translateY(8px) scale(0.97);
-  }
-  100% {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /*
- * Sitewide background (src/components/site-background.tsx).
- *
- * .gn-site-bg is the static fallback and the first paint: a soft brand glow
- * over the page background, built only from existing tokens. The animated
- * canvas, when it loads, sits inside it; .gn-site-bg-scrim sits over the
- * canvas so body text keeps WCAG AA contrast against the brightest pixels.
- * The wrapper is overflow-hidden and fixed, so nothing here can bleed out.
+ * Navigation feedback: on click, the page area is replaced by a skeleton and a
+ * progress line until the server-rendered route arrives. The skeleton waits
+ * 60ms, so a prefetched page swaps in without a flash of it.
  */
-.gn-site-bg {
-  background:
-    radial-gradient(
-      ellipse 70% 50% at 50% 0%,
-      color-mix(in oklab, var(--brand) 16%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 50% 40% at 85% 100%,
-      color-mix(in oklab, var(--brand-cyan) 10%, transparent),
-      transparent 70%
-    ),
-    var(--background);
+.gn-nav-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9998;
+  height: 3px;
+  background: var(--brand);
+  transform-origin: left;
+  pointer-events: none;
+  animation: gn-nav-progress 8s cubic-bezier(0.05, 0.7, 0.1, 1) both;
 }
-
-.gn-site-bg-scrim {
-  background: color-mix(in oklab, var(--background) 72%, transparent);
+.gn-nav-skeleton {
+  position: fixed;
+  inset: 65px 0 0;
+  z-index: 30;
+  background: var(--background);
+  pointer-events: none;
+  animation: gn-nav-skeleton 0.12s ease-out 0.06s both;
 }
-
-.dark .gn-site-bg-scrim {
-  background: color-mix(in oklab, var(--background) 82%, transparent);
+.gn-nav-skeleton > div {
+  width: min(72rem, 100%);
+  margin-inline: auto;
+  padding: 3rem 1rem;
+  display: grid;
+  gap: 1rem;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .gn-site-bg .shader-frame {
-    animation: gn-site-bg-in 0.8s ease-out both;
+.gn-nav-skeleton i {
+  display: block;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--muted);
+}
+.gn-nav-skeleton i:nth-child(1) {
+  height: 2.25rem;
+  width: min(24rem, 70%);
+}
+.gn-nav-skeleton i:nth-child(2) {
+  width: min(36rem, 92%);
+}
+.gn-nav-skeleton i:nth-child(3) {
+  width: min(28rem, 76%);
+}
+.gn-nav-skeleton i:nth-child(4) {
+  height: min(16rem, 32svh);
+  margin-top: 1.5rem;
+  border-radius: 1rem;
+}
+@media (min-width: 640px) {
+  .gn-nav-skeleton > div {
+    padding: 4rem 1.5rem;
   }
 }
-
-@keyframes gn-site-bg-in {
+@media (prefers-reduced-motion: no-preference) {
+  .gn-nav-skeleton i {
+    animation: gn-nav-pulse 1.1s ease-in-out infinite alternate;
+  }
+}
+@keyframes gn-nav-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+@keyframes gn-nav-skeleton {
   from {
     opacity: 0;
   }
+}
+@keyframes gn-nav-progress {
+  from {
+    transform: scaleX(0.08);
+  }
   to {
-    opacity: 1;
+    transform: scaleX(0.95);
+  }
+}
+
+/* Theme change: the new theme opens as a circle from the toggle (see theme-toggle.tsx). */
+html[data-theme-wipe]::view-transition-old(root),
+html[data-theme-wipe]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-wipe]::view-transition-new(root) {
+  animation: gn-theme-wipe 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes gn-theme-wipe {
+  from {
+    clip-path: circle(0 at var(--gn-wipe-x) var(--gn-wipe-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--gn-wipe-x) var(--gn-wipe-y));
   }
 }
 
 /*
- * SignUpCta: the primary sign-up / enroll button. Brand-tinted bright glass
- * (color-mix over --brand, no new hex values), top-edge inset highlight, a
- * brand-tinted shadow, and the shared `.gn-shine` sweep (the component also
- * carries `overflow-hidden`, which the sweep requires). Dark text on the neon
- * brand fill in both themes, as with the hero's on-ink primary button.
- *
- * `prefers-reduced-motion: reduce` already freezes `.gn-shine` to a static
- * highlight and drops the lift/press transforms here. `prefers-reduced-
- * transparency: reduce` swaps the glass for a solid brand fill.
+ * Sitewide motion and micro-interactions. All of it is CSS, scoped to people
+ * who have not asked for reduced motion, and only ever starts from a readable
+ * state or a scroll position, so nothing can be stranded invisible.
  */
-.sign-up-cta {
-  color: var(--brand-foreground);
-  background: color-mix(in oklch, var(--brand) 84%, white 14%);
-  backdrop-filter: blur(14px) saturate(190%) brightness(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(190%) brightness(1.1);
-  border: 1px solid color-mix(in oklch, white 45%, transparent);
-  box-shadow:
-    inset 0 1px 0 0 color-mix(in oklch, white 70%, transparent),
-    0 1px 2px 0 color-mix(in oklch, var(--brand) 30%, transparent),
-    0 10px 24px -10px color-mix(in oklch, var(--brand) 60%, transparent);
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
-  outline: none;
-}
-
-.sign-up-cta:hover {
-  background: color-mix(in oklch, var(--brand) 76%, white 22%);
-  box-shadow:
-    inset 0 1px 0 0 color-mix(in oklch, white 80%, transparent),
-    0 1px 2px 0 color-mix(in oklch, var(--brand) 35%, transparent),
-    0 14px 30px -10px color-mix(in oklch, var(--brand) 70%, transparent);
-}
-
-.sign-up-cta:focus-visible {
-  box-shadow:
-    inset 0 1px 0 0 color-mix(in oklch, white 70%, transparent),
-    0 0 0 3px var(--background),
-    0 0 0 5px var(--ring);
-}
-
-.sign-up-cta:active {
-  background: color-mix(in oklch, var(--brand) 90%, white 6%);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .sign-up-cta:hover {
-    transform: translateY(-2px);
+  main {
+    animation: gn-page-in 0.4s ease-out;
   }
-  .sign-up-cta:active {
-    transform: translateY(0) scale(0.98);
+  main :where(input, textarea, [data-slot="select-trigger"]) {
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.25s ease,
+      background-color 0.2s ease;
+  }
+  :where(main, footer) a:not(.button-metal) {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      translate 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    footer nav a:hover {
+      translate: 3px 0;
+    }
+    [data-slot="card"]:has(a):hover {
+      translate: 0 -3px;
+    }
+  }
+  [data-slot="card"] {
+    transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gn-bubble {
+    transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    .gn-bubble:hover {
+      translate: 0 -3px;
+    }
+  }
+  .gn-line {
+    display: block;
+    overflow: hidden;
+  }
+  .gn-line > span {
+    display: block;
+    animation: gn-line-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @supports (animation-timeline: view()) {
+    main:not([data-home]) :where(section:not(:first-child), [data-slot="card"], form) {
+      animation: gn-scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 140px;
+    }
+    .gn-bubbles > * {
+      animation: gn-scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 90px;
+    }
+  }
+}
+.gn-line {
+  display: block;
+}
+@keyframes gn-page-in {
+  from {
+    opacity: 0.35;
+  }
+}
+@keyframes gn-line-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes gn-scroll-in {
+  from {
+    opacity: 0;
   }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .sign-up-cta,
-  .sign-up-cta:hover,
-  .sign-up-cta:active {
-    background: var(--brand);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border-color: var(--brand);
-    box-shadow: inset 0 1px 0 0 color-mix(in oklch, white 50%, transparent);
+/*
+ * Sitewide background: thin wave lines drifting slowly (INSPO.md: theoraux).
+ * Each path is periodic over 720px of a 2880px svg, so a -25% loop is seamless.
+ * Transform only, so it stays on the compositor.
+ */
+.gn-site-bg {
+  background: var(--background);
+}
+.gn-waves {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2880px;
+  height: 100%;
+  fill: none;
+  stroke: var(--foreground);
+  opacity: 0.07;
+  mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+}
+.gn-waves path:nth-child(3n + 2) {
+  stroke: var(--primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-site-background="animated"] .gn-waves {
+    animation: gn-waves 48s linear infinite;
   }
-  .sign-up-cta:focus-visible {
-    box-shadow:
-      0 0 0 3px var(--background),
-      0 0 0 5px var(--ring);
+}
+@keyframes gn-waves {
+  to {
+    transform: translate3d(-720px, 0, 0);
   }
 }

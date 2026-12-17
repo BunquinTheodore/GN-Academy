@@ -19,7 +19,7 @@ export function AuthTopBar() {
   if (!link) return null;
 
   return (
-    <Button asChild variant="outline" size="sm" className="rounded-full">
+    <Button asChild variant="outline" size="sm" className="h-10 rounded-full px-4">
       <Link href={link.href}>
         <ArrowLeft className="size-3.5" aria-hidden />
         {link.label}
