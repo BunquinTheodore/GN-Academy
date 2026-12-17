@@ -50,7 +50,10 @@ export function middleware(request: NextRequest) {
     // understand 'strict-dynamic'. No 'unsafe-inline', no 'unsafe-eval' —
     // production builds don't need eval, and every inline script in the app
     // now carries this nonce.
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://apis.google.com https://www.gstatic.com${analytics ? ` ${analytics}` : ""}`,
+    // `next dev` is the one exception: React's dev build uses eval for its
+    // debugging tools, and without it the page never hydrates (theme toggle,
+    // menus and forms all dead on localhost). Never added to production.
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://apis.google.com https://www.gstatic.com${analytics ? ` ${analytics}` : ""}`,
     // Left as 'unsafe-inline': Radix's positioning primitives (popovers,
     // dropdowns, dialogs) set inline `style` attributes at runtime, and
     // nonce-ing every one of those is not practical. Style injection is a
