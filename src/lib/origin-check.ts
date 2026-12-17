@@ -18,7 +18,14 @@ import { env } from "@/lib/env";
 export function isTrustedOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
   if (!origin) return true;
-  return origin === new URL(env.NEXT_PUBLIC_SITE_URL).origin;
+  if (origin === new URL(env.NEXT_PUBLIC_SITE_URL).origin) return true;
+  // `next dev` runs on localhost while NEXT_PUBLIC_SITE_URL points at the
+  // live site, which rejected every sign-up and login on localhost. In
+  // development only, the server's own origin is trusted too.
+  return (
+    process.env.NODE_ENV === "development" &&
+    origin === new URL(request.url).origin
+  );
 }
 
 export function untrustedOriginResponse(): Response {
