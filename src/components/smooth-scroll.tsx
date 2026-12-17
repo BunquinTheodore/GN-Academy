@@ -36,11 +36,11 @@ export function SmoothScroll() {
       const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
       if (!link || (link.target && link.target !== "_self")) return;
       const url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+      if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
       const target = url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
       if (url.hash && !target) return;
       e.preventDefault();
-      if (url.hash !== location.hash) history.pushState(history.state, "", url.hash || url.pathname);
+      if (url.hash !== location.hash) history.pushState(history.state, "", url.hash || url.pathname + url.search);
       if (!target) return scroller.scrollTo(0);
       scroller.scrollTo(target);
       if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
